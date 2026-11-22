@@ -2485,6 +2485,528 @@ TRACKS.pythonplis = {
   lessons: PYTHON_PLIS_ALL.filter(l => l.from <= weekKeyOf(new Date()))
 };
 
+/* ---------------------------------------------------------
+   LAJAN AK BIZNIS (v3.4): a 4th course, money and small business.
+   11 lessons, all open at once. Unlocks when a kid has finished
+   the 3 courses (like the Plis lessons). Pays points ON TOP of the
+   10 paid lessons a week (same 45-second rule). Add new lessons at
+   the END only (the lesson number is the kid's progress).
+   Juice numbers are examples (500 goud for 10 cups, 75 a cup)
+   until Albert sends real prices.
+--------------------------------------------------------- */
+const LAJAN_ALL = [
+  { title:'Kisa lajan ye?', title_en:'What is money?',
+    sections:[
+      {h:'Anvan lajan: twòk', h_en:'Before money: barter', body:`
+        <p>Anvan lajan te egziste, moun te fè <strong>twòk</strong>: yo te echanje yon bagay kont yon lòt, san lajan. Egzanp: 3 mango kont yon ti mamit diri.</p>
+        <p>Men twòk pa fasil: fòk ou jwenn yon moun ki bezwen sa ou genyen, epi ki genyen sa ou bezwen. <strong>Lajan</strong> rezoud pwoblèm sa a: tout moun aksepte l, kidonk ou ka vann mango ou bay yon moun, epi achte diri nan men yon lòt.</p>
+        <table class="vocab-table">
+          <tr><td><strong>Twòk</strong> (Barter)</td><td>Echanje yon bagay kont yon lòt, san lajan.</td></tr>
+          <tr><td><strong>Lajan</strong> (Money)</td><td>Yon zouti tout moun aksepte pou achte ak vann.</td></tr>
+          <tr><td><strong>Biyè</strong> (Banknote)</td><td>Lajan an papye, egzanp 50, 100, 250, 500 oswa 1000 goud.</td></tr>
+          <tr><td><strong>Pyès</strong> (Coin)</td><td>Lajan an metal, egzanp 1 goud oswa 5 goud.</td></tr>
+        </table>
+      `, body_en:`
+        <p>Before money existed, people used <strong>barter</strong>: they traded one thing for another, with no money. Example: 3 mangoes for a small can of rice.</p>
+        <p>But barter is not easy: you have to find someone who needs what you have, and who has what you need. <strong>Money</strong> solves this problem: everyone accepts it, so you can sell your mangoes to one person and buy rice from another.</p>
+        <table class="vocab-table">
+          <tr><td><strong>Barter</strong></td><td>Trading one thing for another, with no money.</td></tr>
+          <tr><td><strong>Money</strong></td><td>A tool everyone accepts for buying and selling.</td></tr>
+          <tr><td><strong>Banknote</strong></td><td>Paper money, for example 50, 100, 250, 500 or 1000 gourdes.</td></tr>
+          <tr><td><strong>Coin</strong></td><td>Metal money, for example 1 gourde or 5 gourdes.</td></tr>
+        </table>
+      `},
+      {h:'Goud ak "dola ayisyen"', h_en:'Gourdes and "Haitian dollars"', body:`
+        <p>Lajan Ayiti se <strong>goud</strong>. Se li ki kòrèk, e se li nou itilize nan leson sa yo. Men anpil moun konte an <strong>"dola ayisyen"</strong>: <strong>1 dola = 5 goud</strong>. Se pa yon biyè, se yon fason pou konte.</p>
+        <table class="vocab-table">
+          <tr><td><strong>Dola ➜ goud</strong></td><td>Miltipliye pa 5. Egzanp: 20 dola × 5 = 100 goud.</td></tr>
+          <tr><td><strong>Goud ➜ dola</strong></td><td>Divize pa 5. Egzanp: 250 goud ÷ 5 = 50 dola.</td></tr>
+        </table>
+        <div class="tip">💡 Astis: Lè yon machann ba w yon pri, mande l "goud oswa dola?" pou pa gen twonpri. Epi sonje: "dola ayisyen" pa menm ak dola ameriken.</div>
+      `, body_en:`
+        <p>Haiti's money is the <strong>gourde</strong>. It is the correct unit, and it's what we use in these lessons. But many people count in <strong>"Haitian dollars"</strong>: <strong>1 dola = 5 gourdes</strong>. It is not a banknote, it's a way of counting.</p>
+        <table class="vocab-table">
+          <tr><td><strong>Dola ➜ gourdes</strong></td><td>Multiply by 5. Example: 20 dola × 5 = 100 gourdes.</td></tr>
+          <tr><td><strong>Gourdes ➜ dola</strong></td><td>Divide by 5. Example: 250 gourdes ÷ 5 = 50 dola.</td></tr>
+        </table>
+        <div class="tip">💡 Tip: When a seller gives you a price, ask "gourdes or dola?" so there's no mix-up. And remember: a "Haitian dollar" is not a US dollar.</div>
+      `}
+    ],
+    quiz:[
+      {q:'Yon machann di yon bagay koute 10 dola. Konbyen goud sa ye?', q_en:'A seller says something costs 10 dola. How many gourdes is that?', opts:['10 goud','15 goud','50 goud','100 goud'], opts_en:['10 gourdes','15 gourdes','50 gourdes','100 gourdes'], correct:2, exp:'10 dola × 5 = 50 goud.', exp_en:'10 dola × 5 = 50 gourdes.'},
+      {q:'Kisa twòk ye?', q_en:'What is barter?', opts:['Echanje yon bagay kont yon lòt, san lajan','Prete lajan','Yon kalite biyè','Mete lajan labank'], opts_en:['Trading one thing for another, with no money','Lending money','A kind of banknote','Putting money in the bank'], correct:0, exp:'Twòk se echanje bagay san lajan, tankou mango kont diri.', exp_en:'Barter is trading things with no money, like mangoes for rice.'},
+      {q:'Ou gen 250 goud. Konbyen "dola ayisyen" sa ye?', q_en:'You have 250 gourdes. How many "Haitian dollars" is that?', opts:['25 dola','50 dola','125 dola','1250 dola'], opts_en:['25 dola','50 dola','125 dola','1250 dola'], correct:1, exp:'250 goud ÷ 5 = 50 dola.', exp_en:'250 gourdes ÷ 5 = 50 dola.'}
+    ]
+  },
+  { title:'Bezwen ak anvi', title_en:'Needs and wants',
+    sections:[
+      {h:'Bezwen oswa anvi?', h_en:'Need or want?', body:`
+        <p>Yon <strong>bezwen</strong> se sa nou pa ka viv byen san li: manje, dlo, kay, rad, swen lasante, lekòl.</p>
+        <p>Yon <strong>anvi</strong> se sa nou ta renmen genyen, men nou ka viv san li: bonbon, yon dezyèm telefòn, yon jwèt.</p>
+        <table class="vocab-table">
+          <tr><td>Diri ak pwa</td><td>✅ Bezwen</td></tr>
+          <tr><td>Liv lekòl</td><td>✅ Bezwen</td></tr>
+          <tr><td>Dlo pwòp</td><td>✅ Bezwen</td></tr>
+          <tr><td>Bonbon</td><td>💭 Anvi</td></tr>
+          <tr><td>Yon dezyèm telefòn</td><td>💭 Anvi</td></tr>
+          <tr><td>Yon jwèt videyo</td><td>💭 Anvi</td></tr>
+        </table>
+      `, body_en:`
+        <p>A <strong>need</strong> is something we can't live well without: food, water, a home, clothes, health care, school.</p>
+        <p>A <strong>want</strong> is something we'd like to have, but we can live without it: candy, a second phone, a toy.</p>
+        <table class="vocab-table">
+          <tr><td>Rice and beans</td><td>✅ Need</td></tr>
+          <tr><td>School books</td><td>✅ Need</td></tr>
+          <tr><td>Clean water</td><td>✅ Need</td></tr>
+          <tr><td>Candy</td><td>💭 Want</td></tr>
+          <tr><td>A second phone</td><td>💭 Want</td></tr>
+          <tr><td>A video game</td><td>💭 Want</td></tr>
+        </table>
+      `},
+      {h:'Lè lajan pa ase', h_en:"When there isn't enough money", body:`
+        <p>Peye <strong>bezwen yo an premye</strong>. Apre sa, si gen lajan ki rete, ou ka chwazi yon anvi, oswa ekonomize pou li.</p>
+        <p>Egzanp: Mika gen <strong>200 goud</strong>. Li bezwen 100 goud pou transpò lekòl semèn nan, epi li anvi yon bonbon 25 goud. Li peye transpò a an premye: 200 − 100 = <strong>100 goud</strong> ki rete. Kounye a li ka achte bonbon an (75 goud ap rete), oswa ekonomize tout 100 goud yo.</p>
+        <div class="tip">💡 Astis: Yon menm bagay ka yon bezwen pou yon moun epi yon anvi pou yon lòt. Yon telefòn ka yon bezwen pou yon machann ki resevwa kòmand ladan l.</div>
+      `, body_en:`
+        <p>Pay for <strong>needs first</strong>. After that, if there is money left, you can choose a want, or save for it.</p>
+        <p>Example: Mika has <strong>200 gourdes</strong>. She needs 100 gourdes for the school bus this week, and she wants a 25-gourde candy. She pays for the bus first: 200 − 100 = <strong>100 gourdes</strong> left. Now she can buy the candy (75 gourdes will be left), or save all 100 gourdes.</p>
+        <div class="tip">💡 Tip: The same thing can be a need for one person and a want for another. A phone can be a need for a seller who gets orders on it.</div>
+      `}
+    ],
+    quiz:[
+      {q:'Kiyes ki yon bezwen?', q_en:'Which one is a need?', opts:['Bonbon','Yon dezyèm telefòn','Liv lekòl','Yon jwèt'], opts_en:['Candy','A second phone','School books','A toy'], correct:2, exp:'Liv lekòl se yon bezwen: ou bezwen yo pou aprann.', exp_en:'School books are a need: you need them to learn.'},
+      {q:'Lè lajan pa ase, kisa pou n peye an premye?', q_en:"When there isn't enough money, what do we pay for first?", opts:['Anvi yo','Bezwen yo','Sa ki pi bèl','Sa zanmi nou genyen'], opts_en:['The wants','The needs','The nicest things','What our friends have'], correct:1, exp:'Bezwen yo pase an premye, apre sa anvi yo.', exp_en:'Needs come first, then wants.'},
+      {q:'Mika gen 200 goud. Li peye 100 goud pou transpò. Konbyen ki rete?', q_en:'Mika has 200 gourdes. She pays 100 gourdes for the bus. How much is left?', opts:['300 goud','150 goud','50 goud','100 goud'], opts_en:['300 gourdes','150 gourdes','50 gourdes','100 gourdes'], correct:3, exp:'200 − 100 = 100 goud.', exp_en:'200 − 100 = 100 gourdes.'}
+    ]
+  },
+  { title:'Ekonomize: yon ti kras chak semèn', title_en:'Saving a little each week',
+    sections:[
+      {h:'3 etap pou ekonomize', h_en:'3 steps to save', body:`
+        <p><strong>Ekonomize</strong> vle di mete yon ti lajan sou kote pou pita, olye pou w depanse l kounye a.</p>
+        <table class="vocab-table">
+          <tr><td><strong>1. Yon objektif</strong></td><td>Chwazi sa w vle achte. Egzanp: yon pè soulye pou lekòl ki koute 600 goud.</td></tr>
+          <tr><td><strong>2. Yon ti kras chak semèn</strong></td><td>Mete menm ti kantite a sou kote chak semèn, menm si se piti.</td></tr>
+          <tr><td><strong>3. Yon kote ki an sekirite</strong></td><td>Yon ti kès ki fèmen lakay ou, yon granmoun ou fè konfyans, oswa yon kont sou telefòn. Pa nan pòch ou, kote ou ka depanse l.</td></tr>
+        </table>
+      `, body_en:`
+        <p><strong>Saving</strong> means putting a little money aside for later, instead of spending it now.</p>
+        <table class="vocab-table">
+          <tr><td><strong>1. A goal</strong></td><td>Choose what you want to buy. Example: a pair of school shoes that costs 600 gourdes.</td></tr>
+          <tr><td><strong>2. A little each week</strong></td><td>Put the same small amount aside every week, even if it's small.</td></tr>
+          <tr><td><strong>3. A safe place</strong></td><td>A small locked box at home, an adult you trust, or an account on a phone. Not in your pocket, where you might spend it.</td></tr>
+        </table>
+      `},
+      {h:'Konbyen semèn sa ap pran?', h_en:'How many weeks will it take?', body:`
+        <p>Pou konnen: <strong>objektif ÷ kantite chak semèn = konbyen semèn</strong>. Egzanp: 600 goud ÷ 100 goud = <strong>6 semèn</strong>.</p>
+        <table class="vocab-table">
+          <tr><td>Semèn 1</td><td>100 goud</td></tr>
+          <tr><td>Semèn 2</td><td>200 goud</td></tr>
+          <tr><td>Semèn 3</td><td>300 goud</td></tr>
+          <tr><td>Semèn 4</td><td>400 goud</td></tr>
+          <tr><td>Semèn 5</td><td>500 goud</td></tr>
+          <tr><td>Semèn 6</td><td>600 goud 🎉</td></tr>
+        </table>
+        <div class="tip">💡 Astis: Mete ekonomi an sou kote <strong>lè ou resevwa lajan an</strong>, pa sa ki rete nan fen semèn nan. Souvan, anyen pa rete!</div>
+      `, body_en:`
+        <p>To find out: <strong>goal ÷ amount each week = number of weeks</strong>. Example: 600 gourdes ÷ 100 gourdes = <strong>6 weeks</strong>.</p>
+        <table class="vocab-table">
+          <tr><td>Week 1</td><td>100 gourdes</td></tr>
+          <tr><td>Week 2</td><td>200 gourdes</td></tr>
+          <tr><td>Week 3</td><td>300 gourdes</td></tr>
+          <tr><td>Week 4</td><td>400 gourdes</td></tr>
+          <tr><td>Week 5</td><td>500 gourdes</td></tr>
+          <tr><td>Week 6</td><td>600 gourdes 🎉</td></tr>
+        </table>
+        <div class="tip">💡 Tip: Put your savings aside <strong>when you receive the money</strong>, not what's left at the end of the week. Often, nothing is left!</div>
+      `}
+    ],
+    activity:{type:'order', lines:true, words:['Chwazi yon objektif','Kalkile konbyen pou mete chak semèn','Mete lajan an sou kote chak semèn','Kenbe l yon kote ki an sekirite'], words_en:['Choose a goal','Work out how much to put aside each week','Put the money aside every week','Keep it in a safe place'], label:'Mete etap yo nan lòd pou ekonomize', label_en:'Put the saving steps in order'},
+    quiz:[
+      {q:'Si ou ekonomize 50 goud chak semèn, konbyen ou genyen apre 4 semèn?', q_en:'If you save 50 gourdes every week, how much do you have after 4 weeks?', opts:['54 goud','100 goud','200 goud','450 goud'], opts_en:['54 gourdes','100 gourdes','200 gourdes','450 gourdes'], correct:2, exp:'50 × 4 = 200 goud.', exp_en:'50 × 4 = 200 gourdes.'},
+      {q:'Ou vle achte yon sak lekòl 400 goud. Ou ekonomize 100 goud chak semèn. Konbyen semèn sa ap pran?', q_en:'You want to buy a 400-gourde school bag. You save 100 gourdes every week. How many weeks will it take?', opts:['2 semèn','4 semèn','10 semèn','40 semèn'], opts_en:['2 weeks','4 weeks','10 weeks','40 weeks'], correct:1, exp:'400 ÷ 100 = 4 semèn.', exp_en:'400 ÷ 100 = 4 weeks.'},
+      {q:'Ki pi bon kote pou kenbe ekonomi ou?', q_en:'What is the best place to keep your savings?', opts:['Nan pòch ou','Anba yon wòch deyò','Kay yon moun ou pa konnen byen','Yon kès ki fèmen oswa yon granmoun ou fè konfyans'], opts_en:['In your pocket','Under a rock outside','With someone you barely know','A locked box or an adult you trust'], correct:3, exp:'Yon kote ki an sekirite pwoteje lajan an, epi li fè w pa depanse l.', exp_en:'A safe place protects the money and keeps you from spending it.'}
+    ]
+  },
+  { title:'Sòl: ekonomize ansanm', title_en:'The sòl: saving together',
+    sections:[
+      {h:'Kijan yon sòl mache', h_en:'How a sòl works', body:`
+        <p>Yon <strong>sòl</strong> (yo rele l tou <strong>sabotay</strong> oswa <strong>ti pike</strong>) se yon gwoup moun ki mete menm kantite lajan chak semèn. Chak semèn, yon moun nan gwoup la pran tout lajan an: yo di li <strong>"pran men"</strong>.</p>
+        <p>Egzanp: 5 moun mete 100 goud chak semèn. Chak semèn gen 5 × 100 = <strong>500 goud</strong>.</p>
+        <table class="vocab-table">
+          <tr><td>Semèn 1</td><td>Ana pran men: 500 goud</td></tr>
+          <tr><td>Semèn 2</td><td>Jo pran men: 500 goud</td></tr>
+          <tr><td>Semèn 3</td><td>Mika pran men: 500 goud</td></tr>
+          <tr><td>Semèn 4</td><td>Ti Pòl pran men: 500 goud</td></tr>
+          <tr><td>Semèn 5</td><td>Lina pran men: 500 goud</td></tr>
+        </table>
+        <p>Chak moun mete 500 goud an tou (100 × 5 semèn), epi chak moun resevwa 500 goud. Sòl la pa fè lajan an grandi, men li ede w jwenn yon gwo kantite yon sèl kou.</p>
+      `, body_en:`
+        <p>A <strong>sòl</strong> (also called <strong>sabotay</strong> or <strong>ti pike</strong>) is a group of people who each put in the same amount of money every week. Each week, one person in the group takes all the money: we say they <strong>"take the hand"</strong> (pran men).</p>
+        <p>Example: 5 people put in 100 gourdes every week. Each week there is 5 × 100 = <strong>500 gourdes</strong>.</p>
+        <table class="vocab-table">
+          <tr><td>Week 1</td><td>Ana takes the hand: 500 gourdes</td></tr>
+          <tr><td>Week 2</td><td>Jo takes the hand: 500 gourdes</td></tr>
+          <tr><td>Week 3</td><td>Mika takes the hand: 500 gourdes</td></tr>
+          <tr><td>Week 4</td><td>Ti Pòl takes the hand: 500 gourdes</td></tr>
+          <tr><td>Week 5</td><td>Lina takes the hand: 500 gourdes</td></tr>
+        </table>
+        <p>Each person puts in 500 gourdes in total (100 × 5 weeks), and each person receives 500 gourdes. A sòl doesn't make the money grow, but it helps you get a big amount all at once.</p>
+      `},
+      {h:'Konfyans ak règ klè', h_en:'Trust and clear rules', body:`
+        <p>Yon sòl mache sèlman si <strong>tout moun peye chak fwa</strong>. Anvan ou kòmanse, tout moun dwe dakò sou règ yo:</p>
+        <table class="vocab-table">
+          <tr><td><strong>Konbyen?</strong></td><td>Kantite chak moun mete.</td></tr>
+          <tr><td><strong>Ki lè?</strong></td><td>Ki jou pou peye chak semèn.</td></tr>
+          <tr><td><strong>Ki lòd?</strong></td><td>Kiyes ki pran men an premye, an dezyèm…</td></tr>
+          <tr><td><strong>Kiyes ki ekri?</strong></td><td>Yon moun kenbe yon kaye ak non yo ak chak peman.</td></tr>
+        </table>
+        <div class="tip">💡 Astis: Moun ki pran men an premye dwe kontinye peye jiska lafen. Se sa ki fè sòl la jis pou tout moun. Fè sòl ak moun ou konnen e ou fè konfyans.</div>
+      `, body_en:`
+        <p>A sòl only works if <strong>everyone pays every time</strong>. Before you start, everyone must agree on the rules:</p>
+        <table class="vocab-table">
+          <tr><td><strong>How much?</strong></td><td>The amount each person puts in.</td></tr>
+          <tr><td><strong>When?</strong></td><td>Which day to pay each week.</td></tr>
+          <tr><td><strong>What order?</strong></td><td>Who takes the hand first, second…</td></tr>
+          <tr><td><strong>Who writes it down?</strong></td><td>One person keeps a notebook with the names and every payment.</td></tr>
+        </table>
+        <div class="tip">💡 Tip: The person who takes the hand first must keep paying until the end. That's what makes the sòl fair for everyone. Join a sòl with people you know and trust.</div>
+      `}
+    ],
+    activity:{type:'order', lines:true, words:['Tout moun dakò sou règ yo','Chak moun mete lajan pa l','Yon moun pran men','Moun ki kenbe kaye a ekri sa'], words_en:['Everyone agrees on the rules','Each person puts in their money','One person takes the hand','The notebook keeper writes it down'], label:'Mete etap yon semèn sòl nan lòd', label_en:'Put the steps of one sòl week in order'},
+    quiz:[
+      {q:'6 moun mete 200 goud chak semèn nan yon sòl. Konbyen moun ki pran men an resevwa?', q_en:'6 people put 200 gourdes into a sòl every week. How much does the person who takes the hand receive?', opts:['200 goud','600 goud','1200 goud','2000 goud'], opts_en:['200 gourdes','600 gourdes','1200 gourdes','2000 gourdes'], correct:2, exp:'6 × 200 = 1200 goud.', exp_en:'6 × 200 = 1200 gourdes.'},
+      {q:'Kisa yon sòl bezwen pou l mache byen?', q_en:'What does a sòl need to work well?', opts:['Konfyans ak règ klè','Yon sèl moun ki peye','Pa ekri anyen','Chanje règ yo chak semèn'], opts_en:['Trust and clear rules','Only one person paying','Writing nothing down','Changing the rules every week'], correct:0, exp:'San konfyans ak règ klè, sòl la pa ka mache.', exp_en:"Without trust and clear rules, a sòl can't work."},
+      {q:'Ana pran men an premye. Kisa li dwe fè apre sa?', q_en:'Ana takes the hand first. What must she do after that?', opts:['Sispann peye','Kontinye peye chak semèn jiska lafen','Kite gwoup la','Pran men ankò semèn pwochèn'], opts_en:['Stop paying','Keep paying every week until the end','Leave the group','Take the hand again next week'], correct:1, exp:'Tout moun peye jiska lafen, sinon lòt moun yo pèdi lajan yo.', exp_en:'Everyone pays until the end, or the others lose their money.'}
+    ]
+  },
+  { title:'Bidjè: yon plan pou lajan ou', title_en:'A budget: a plan for your money',
+    sections:[
+      {h:'Kòb ki antre, kòb ki soti', h_en:'Money in, money out', body:`
+        <p>Yon <strong>bidjè</strong> se yon plan pou lajan ou. Li gen 2 pati:</p>
+        <table class="vocab-table">
+          <tr><td><strong>Kòb ki antre</strong> (Money in)</td><td>Sa ou resevwa: lajan pou semèn nan, sa ou vann…</td></tr>
+          <tr><td><strong>Kòb ki soti</strong> (Money out)</td><td>Sa ou depanse: transpò, manje, kat telefòn… ak ekonomi ou.</td></tr>
+        </table>
+        <p>Ekri plan an <strong>anvan</strong> ou depanse, pa apre.</p>
+      `, body_en:`
+        <p>A <strong>budget</strong> is a plan for your money. It has 2 parts:</p>
+        <table class="vocab-table">
+          <tr><td><strong>Money in</strong></td><td>What you receive: money for the week, what you sell…</td></tr>
+          <tr><td><strong>Money out</strong></td><td>What you spend: transport, food, phone credit… and your savings.</td></tr>
+        </table>
+        <p>Write the plan <strong>before</strong> you spend, not after.</p>
+      `},
+      {h:'Bidjè Nadia pou yon semèn', h_en:"Nadia's budget for one week", body:`
+        <table class="vocab-table">
+          <tr><td><strong>Kòb ki antre</strong></td><td><strong>300 goud</strong></td></tr>
+          <tr><td>Ekonomi (an premye!)</td><td>50 goud</td></tr>
+          <tr><td>Transpò</td><td>100 goud</td></tr>
+          <tr><td>Manje lekòl</td><td>80 goud</td></tr>
+          <tr><td>Kat telefòn</td><td>25 goud</td></tr>
+          <tr><td><strong>Kòb ki soti</strong></td><td><strong>255 goud</strong></td></tr>
+          <tr><td><strong>Sa ki rete</strong></td><td><strong>300 − 255 = 45 goud</strong></td></tr>
+        </table>
+        <p>Si kòb ki soti pi gwo pase kòb ki antre, plan an pa mache: retire yon anvi, oswa jwenn plis kòb.</p>
+        <div class="tip">💡 Astis: Mete ekonomi an nan plan an an premye, tankou yon bagay ou dwe peye.</div>
+      `, body_en:`
+        <table class="vocab-table">
+          <tr><td><strong>Money in</strong></td><td><strong>300 gourdes</strong></td></tr>
+          <tr><td>Savings (first!)</td><td>50 gourdes</td></tr>
+          <tr><td>Transport</td><td>100 gourdes</td></tr>
+          <tr><td>School lunch</td><td>80 gourdes</td></tr>
+          <tr><td>Phone credit</td><td>25 gourdes</td></tr>
+          <tr><td><strong>Money out</strong></td><td><strong>255 gourdes</strong></td></tr>
+          <tr><td><strong>What's left</strong></td><td><strong>300 − 255 = 45 gourdes</strong></td></tr>
+        </table>
+        <p>If money out is bigger than money in, the plan doesn't work: drop a want, or find more money.</p>
+        <div class="tip">💡 Tip: Put savings in the plan first, like a bill you must pay.</div>
+      `}
+    ],
+    quiz:[
+      {q:'Ou resevwa 300 goud. Ou depanse 180 goud. Konbyen ki rete?', q_en:'You receive 300 gourdes. You spend 180 gourdes. How much is left?', opts:['480 goud','20 goud','120 goud','180 goud'], opts_en:['480 gourdes','20 gourdes','120 gourdes','180 gourdes'], correct:2, exp:'300 − 180 = 120 goud.', exp_en:'300 − 180 = 120 gourdes.'},
+      {q:'Kilè pou w ekri bidjè ou?', q_en:'When should you write your budget?', opts:['Anvan ou depanse','Apre ou fin depanse tout','Jamè','Sèlman lè lajan an fini'], opts_en:['Before you spend','After you have spent everything','Never','Only when the money runs out'], correct:0, exp:'Yon bidjè se yon plan: ou fè l anvan.', exp_en:'A budget is a plan: you make it first.'},
+      {q:'Plan ou: 500 goud antre, 550 goud soti. Kisa pou w fè?', q_en:'Your plan: 500 gourdes in, 550 gourdes out. What should you do?', opts:['Pa fè anyen','Chanje plan an: retire yon anvi oswa jwenn plis kòb','Kache sa','Depanse plis'], opts_en:['Do nothing','Change the plan: drop a want or find more money','Hide it','Spend more'], correct:1, exp:'Kòb ki soti pa ka pi gwo pase kòb ki antre.', exp_en:"Money out can't be bigger than money in."}
+    ]
+  },
+  { title:'Lajan sou telefòn', title_en:'Money on your phone',
+    sections:[
+      {h:'MonCash ak NatCash', h_en:'MonCash and NatCash', body:`
+        <p>Ak <strong>MonCash</strong> oswa <strong>NatCash</strong>, ou ka voye, resevwa ak peye lajan sou telefòn, san ou pa pote lajan kach.</p>
+        <table class="vocab-table">
+          <tr><td><strong>Kont</strong> (Account)</td><td>Kote lajan ou rete sou telefòn nan.</td></tr>
+          <tr><td><strong>Kòd sekrè / PIN</strong></td><td>Kòd ou sèlman konnen. Li pwoteje kont ou.</td></tr>
+          <tr><td><strong>Voye</strong> (Send)</td><td>Bay yon lòt moun lajan sou telefòn li.</td></tr>
+          <tr><td><strong>Resevwa</strong> (Receive)</td><td>Yon moun voye lajan ba ou.</td></tr>
+          <tr><td><strong>Ajan</strong> (Agent)</td><td>Yon boutik kote ou mete oswa retire lajan kach.</td></tr>
+        </table>
+        <div class="tip">💡 Astis: Gen frè pou kèk tranzaksyon. Mande ajan an konbyen frè a ye anvan.</div>
+      `, body_en:`
+        <p>With <strong>MonCash</strong> or <strong>NatCash</strong>, you can send, receive and pay money on a phone, without carrying cash.</p>
+        <table class="vocab-table">
+          <tr><td><strong>Account</strong></td><td>Where your money stays on the phone.</td></tr>
+          <tr><td><strong>PIN (secret code)</strong></td><td>A code only you know. It protects your account.</td></tr>
+          <tr><td><strong>Send</strong></td><td>Give someone money on their phone.</td></tr>
+          <tr><td><strong>Receive</strong></td><td>Someone sends money to you.</td></tr>
+          <tr><td><strong>Agent</strong></td><td>A shop where you put in or take out cash.</td></tr>
+        </table>
+        <div class="tip">💡 Tip: Some transactions have a fee. Ask the agent what the fee is first.</div>
+      `},
+      {h:'Pwoteje lajan ou', h_en:'Protect your money', body:`
+        <p><strong>Pa janm bay PIN ou pyès moun</strong>, menm si yo di yo soti nan konpayi a. Konpayi a p ap janm mande w PIN ou.</p>
+        <p>Siy ki montre se yon <strong>twonpri</strong>:</p>
+        <table class="vocab-table">
+          <tr><td>🎁</td><td>"Ou genyen yon pri! Voye kòb pou w resevwa l."</td></tr>
+          <tr><td>⏰</td><td>Moun nan prese w: "Fè vit, fè vit!"</td></tr>
+          <tr><td>🔑</td><td>Li mande PIN ou, oswa kòd ou resevwa pa SMS.</td></tr>
+          <tr><td>↩️</td><td>"Mwen voye lajan ba ou pa erè, remèt li." Tcheke kont ou anvan.</td></tr>
+        </table>
+        <div class="tip">💡 Astis: Si yon bagay sanble dwòl, pa reponn. Montre l yon granmoun ou fè konfyans.</div>
+      `, body_en:`
+        <p><strong>Never give your PIN to anyone</strong>, even if they say they're from the company. The company will never ask for your PIN.</p>
+        <p>Signs that it's a <strong>scam</strong>:</p>
+        <table class="vocab-table">
+          <tr><td>🎁</td><td>"You won a prize! Send money to receive it."</td></tr>
+          <tr><td>⏰</td><td>The person rushes you: "Hurry, hurry!"</td></tr>
+          <tr><td>🔑</td><td>They ask for your PIN, or a code you got by SMS.</td></tr>
+          <tr><td>↩️</td><td>"I sent you money by mistake, send it back." Check your account first.</td></tr>
+        </table>
+        <div class="tip">💡 Tip: If something seems strange, don't answer. Show it to an adult you trust.</div>
+      `}
+    ],
+    activity:{type:'order', lines:true, words:['Tape nimewo moun nan','Tcheke non ki parèt la','Tcheke kantite lajan an','Tape PIN ou san pyès moun pa gade'], words_en:["Type the person's number",'Check the name that appears','Check the amount of money','Type your PIN with nobody watching'], label:'Mete etap yo nan lòd pou voye lajan san danje', label_en:'Put the steps in order to send money safely'},
+    quiz:[
+      {q:'Yon moun rele w, li di li soti nan MonCash, li mande PIN ou. Kisa pou w fè?', q_en:"Someone calls you, says they're from MonCash, and asks for your PIN. What should you do?", opts:['Ba li PIN nan','Pa janm bay PIN ou: fèmen apèl la epi di yon granmoun','Ba li mwatye PIN nan','Voye PIN nan pa SMS'], opts_en:['Give them the PIN','Never give your PIN: hang up and tell an adult','Give them half the PIN','Send the PIN by SMS'], correct:1, exp:'Konpayi a p ap janm mande w PIN ou. Se yon twonpri.', exp_en:'The company will never ask for your PIN. It is a scam.'},
+      {q:'"Ou genyen 10 000 goud! Voye 500 goud pou w resevwa pri a." Kisa sa ye?', q_en:'"You won 10,000 gourdes! Send 500 gourdes to get the prize." What is this?', opts:['Yon bon nouvèl','Yon mesaj lekòl','Yon bidjè','Yon twonpri'], opts_en:['Good news','A school message','A budget','A scam'], correct:3, exp:'Ou pa janm bezwen peye pou resevwa yon vrè pri.', exp_en:'You never need to pay to receive a real prize.'},
+      {q:'Kisa pou w tcheke anvan ou voye lajan?', q_en:'What should you check before you send money?', opts:['Non moun nan ak kantite lajan an','Koulè telefòn nan','Lè a','Anyen'], opts_en:["The person's name and the amount",'The color of the phone','The time','Nothing'], correct:0, exp:'Yon erè nan nimewo a ka voye lajan an bay yon lòt moun.', exp_en:'A mistake in the number can send the money to someone else.'}
+    ]
+  },
+  { title:'Kenbe kont', title_en:'Keeping records',
+    sections:[
+      {h:'Poukisa kenbe kont?', h_en:'Why keep records?', body:`
+        <p><strong>Kenbe kont</strong> vle di ekri chak jou sa ou vann (<strong>kòb ki antre</strong>) ak sa ou achte (<strong>kòb ki soti</strong>).</p>
+        <p>San kont, ou pa konnen si w ap fè lajan oswa si w ap pèdi. Yon ti kaye ak yon plim ase.</p>
+        <div class="tip">💡 Astis: Ekri menm jou a. Si ou tann, ou ap bliye. Epi kenbe lajan biznis la apa de lajan pa w.</div>
+      `, body_en:`
+        <p><strong>Keeping records</strong> means writing down every day what you sell (<strong>money in</strong>) and what you buy (<strong>money out</strong>).</p>
+        <p>Without records, you don't know if you're making money or losing it. A small notebook and a pen are enough.</p>
+        <div class="tip">💡 Tip: Write it the same day. If you wait, you'll forget. And keep the business money separate from your own money.</div>
+      `},
+      {h:'Kaye yon timoun ki vann ji', h_en:'Notebook of a kid who sells juice', body:`
+        <table class="vocab-table">
+          <tr><th>Jou</th><th>Kòb ki antre</th><th>Kòb ki soti</th></tr>
+          <tr><td>Lendi</td><td>150 goud</td><td>50 goud (sik)</td></tr>
+          <tr><td>Madi</td><td>200 goud</td><td>0</td></tr>
+          <tr><td>Mèkredi</td><td>100 goud</td><td>60 goud (sitwon)</td></tr>
+          <tr><td><strong>An tou</strong></td><td><strong>450 goud</strong></td><td><strong>110 goud</strong></td></tr>
+        </table>
+        <p>Pou 3 jou sa yo: 450 − 110 = <strong>340 goud</strong> ki rete.</p>
+      `, body_en:`
+        <table class="vocab-table">
+          <tr><th>Day</th><th>Money in</th><th>Money out</th></tr>
+          <tr><td>Monday</td><td>150 gourdes</td><td>50 gourdes (sugar)</td></tr>
+          <tr><td>Tuesday</td><td>200 gourdes</td><td>0</td></tr>
+          <tr><td>Wednesday</td><td>100 gourdes</td><td>60 gourdes (lemons)</td></tr>
+          <tr><td><strong>Total</strong></td><td><strong>450 gourdes</strong></td><td><strong>110 gourdes</strong></td></tr>
+        </table>
+        <p>For these 3 days: 450 − 110 = <strong>340 gourdes</strong> left.</p>
+      `}
+    ],
+    quiz:[
+      {q:'Lendi ou vann 150 goud, madi 200 goud, mèkredi 100 goud. Konbyen an tou?', q_en:'On Monday you sell 150 gourdes, Tuesday 200 gourdes, Wednesday 100 gourdes. What is the total?', opts:['350 goud','400 goud','450 goud','500 goud'], opts_en:['350 gourdes','400 gourdes','450 gourdes','500 gourdes'], correct:2, exp:'150 + 200 + 100 = 450 goud.', exp_en:'150 + 200 + 100 = 450 gourdes.'},
+      {q:'Poukisa nou kenbe kont?', q_en:'Why do we keep records?', opts:['Pou konnen si n ap fè lajan oswa si n ap pèdi','Pou plen kaye a','Paske li bèl','Pou pa vann'], opts_en:["To know if we're making or losing money",'To fill the notebook','Because it looks nice','So we don\'t sell'], correct:0, exp:'Kont yo montre si biznis la ap mache.', exp_en:'Records show whether the business is working.'},
+      {q:'Kòb ki antre: 450 goud. Kòb ki soti: 110 goud. Konbyen ki rete?', q_en:'Money in: 450 gourdes. Money out: 110 gourdes. How much is left?', opts:['560 goud','350 goud','110 goud','340 goud'], opts_en:['560 gourdes','350 gourdes','110 gourdes','340 gourdes'], correct:3, exp:'450 − 110 = 340 goud.', exp_en:'450 − 110 = 340 gourdes.'}
+    ]
+  },
+  { title:'Pri, depans, benefis ak pèt', title_en:'Price, costs, profit and loss',
+    sections:[
+      {h:'Benefis', h_en:'Profit', body:`
+        <p><strong>Benefis = sa ou vann − sa sa te koute w</strong> (depans yo).</p>
+        <p>Egzanp: ou achte sitwon, sik ak gode pou <strong>500 goud</strong>, epi ou fè <strong>10 gode ji</strong> lakay ou. Ou vann chak gode <strong>75 goud</strong>:</p>
+        <table class="vocab-table">
+          <tr><td>Sa ou vann</td><td>10 × 75 = 750 goud</td></tr>
+          <tr><td>Depans</td><td>500 goud</td></tr>
+          <tr><td><strong>Benefis</strong></td><td><strong>750 − 500 = 250 goud</strong></td></tr>
+        </table>
+        <p>Chak gode koute w 500 ÷ 10 = <strong>50 goud</strong>. Kidonk pri a dwe pi wo pase 50 goud: li dwe kouvri depans yo, plis yon ti benefis.</p>
+      `, body_en:`
+        <p><strong>Profit = what you sell − what it cost you</strong> (your costs).</p>
+        <p>Example: you buy lemons, sugar and cups for <strong>500 gourdes</strong>, and you make <strong>10 cups of juice</strong> at home. You sell each cup for <strong>75 gourdes</strong>:</p>
+        <table class="vocab-table">
+          <tr><td>What you sell</td><td>10 × 75 = 750 gourdes</td></tr>
+          <tr><td>Costs</td><td>500 gourdes</td></tr>
+          <tr><td><strong>Profit</strong></td><td><strong>750 − 500 = 250 gourdes</strong></td></tr>
+        </table>
+        <p>Each cup costs you 500 ÷ 10 = <strong>50 gourdes</strong>. So the price must be higher than 50 gourdes: it must cover the costs, plus a little profit.</p>
+      `},
+      {h:'Pèt', h_en:'Loss', body:`
+        <p>Si sa ou vann pi piti pase sa ou depanse, ou fè <strong>pèt</strong>. Egzanp: ou vann sèlman 6 gode: 6 × 75 = 450 goud. 450 − 500 = <strong>ou pèdi 50 goud</strong>.</p>
+        <table class="vocab-table">
+          <tr><td><strong>Pou evite pèt</strong></td><td>Kòmanse ak yon ti kantite, konnen kliyan ou yo, pa achte twòp, kenbe kont chak jou.</td></tr>
+          <tr><td><strong>Si ou fè pèt</strong></td><td>Pa dekouraje. Gade sa ki pa t mache (pri a? kantite a? kote ou vann?), epi chanje yon bagay pou pwochen fwa.</td></tr>
+        </table>
+        <div class="tip">💡 Astis: Tout moun ki fè biznis konn fè pèt. Sa ki enpòtan se aprann ladan l.</div>
+      `, body_en:`
+        <p>If what you sell is less than what you spent, you make a <strong>loss</strong>. Example: you sell only 6 cups: 6 × 75 = 450 gourdes. 450 − 500 = <strong>you lose 50 gourdes</strong>.</p>
+        <table class="vocab-table">
+          <tr><td><strong>To avoid a loss</strong></td><td>Start small, know your customers, don't buy too much, keep records every day.</td></tr>
+          <tr><td><strong>If you make a loss</strong></td><td>Don't give up. Look at what didn't work (the price? the amount? where you sold?), and change one thing next time.</td></tr>
+        </table>
+        <div class="tip">💡 Tip: Everyone in business makes a loss sometimes. What matters is learning from it.</div>
+      `}
+    ],
+    quiz:[
+      {q:'Ou depanse 300 goud pou fè 10 pate. Ou vann chak pate 40 goud. Konbyen benefis ou fè?', q_en:'You spend 300 gourdes to make 10 patties. You sell each patty for 40 gourdes. How much profit do you make?', opts:['400 goud','40 goud','100 goud','300 goud'], opts_en:['400 gourdes','40 gourdes','100 gourdes','300 gourdes'], correct:2, exp:'10 × 40 = 400 goud, epi 400 − 300 = 100 goud benefis.', exp_en:'10 × 40 = 400 gourdes, and 400 − 300 = 100 gourdes profit.'},
+      {q:'10 gode ji koute w 500 goud pou fè. Konbyen chak gode koute w?', q_en:'10 cups of juice cost you 500 gourdes to make. How much does each cup cost you?', opts:['5 goud','50 goud','75 goud','500 goud'], opts_en:['5 gourdes','50 gourdes','75 gourdes','500 gourdes'], correct:1, exp:'500 ÷ 10 = 50 goud chak gode.', exp_en:'500 ÷ 10 = 50 gourdes per cup.'},
+      {q:'Ou te depanse 500 goud, men ou vann sèlman 6 gode a 75 goud. Kisa k rive?', q_en:'You spent 500 gourdes, but you sold only 6 cups at 75 gourdes. What happens?', opts:['Ou fè 50 goud benefis','Ou pa fè ni benefis ni pèt','Ou pèdi 50 goud','Ou fè 450 goud benefis'], opts_en:['You make 50 gourdes profit','You make no profit and no loss','You lose 50 gourdes','You make 450 gourdes profit'], correct:2, exp:'6 × 75 = 450 goud, epi 450 − 500 = −50: se yon pèt 50 goud.', exp_en:'6 × 75 = 450 gourdes, and 450 − 500 = −50: a 50-gourde loss.'}
+    ]
+  },
+  { title:'Kliyan ak bon sèvis', title_en:'Customers and good service',
+    sections:[
+      {h:'Yon kliyan ki kontan tounen', h_en:'A happy customer comes back', body:`
+        <p>Yon <strong>kliyan</strong> se moun ki achte nan men ou. Bon sèvis vle di:</p>
+        <table class="vocab-table">
+          <tr><td>🙂</td><td>Di bonjou, souri, respekte moun.</td></tr>
+          <tr><td>⭐</td><td>Bay bon kalite chak fwa.</td></tr>
+          <tr><td>🪙</td><td>Bay bon monnen.</td></tr>
+          <tr><td>🤝</td><td>Kenbe pwomès ou.</td></tr>
+        </table>
+        <p>Yon kliyan ki kontan tounen, epi li pale de ou bay zanmi l. Se pi bon piblisite a!</p>
+        <p>Egzanp: <strong>Kafe Libète</strong> se kafe RRA vann Ozetazini pou ede peye lekòl. Chak tas dwe bon chak fwa, sinon kliyan yo p ap tounen.</p>
+      `, body_en:`
+        <p>A <strong>customer</strong> is someone who buys from you. Good service means:</p>
+        <table class="vocab-table">
+          <tr><td>🙂</td><td>Say hello, smile, respect people.</td></tr>
+          <tr><td>⭐</td><td>Give good quality every time.</td></tr>
+          <tr><td>🪙</td><td>Give the right change.</td></tr>
+          <tr><td>🤝</td><td>Keep your promises.</td></tr>
+        </table>
+        <p>A happy customer comes back, and tells their friends about you. That's the best advertising!</p>
+        <p>Example: <strong>Kafe Libète</strong> is the coffee RRA sells in the United States to help pay for school. Every cup must be good every time, or the customers won't come back.</p>
+      `},
+      {h:'Lè yon kliyan pa kontan', h_en:"When a customer isn't happy", body:`
+        <table class="vocab-table">
+          <tr><td><strong>1. Koute</strong></td><td>Koute l san fache.</td></tr>
+          <tr><td><strong>2. Eskize w</strong></td><td>Si ou fè yon erè, di l sa.</td></tr>
+          <tr><td><strong>3. Chèche yon solisyon</strong></td><td>Ranplase pwodwi a oswa remèt li kòb li.</td></tr>
+          <tr><td><strong>4. Aprann</strong></td><td>Chanje sa ki pa t mache pou pwochen fwa.</td></tr>
+        </table>
+        <div class="tip">💡 Onètete: Si yon kliyan ba w twòp lajan pa erè, remèt li sa ki pa pou ou. Moun ap fè w konfyans, epi y ap tounen.</div>
+      `, body_en:`
+        <table class="vocab-table">
+          <tr><td><strong>1. Listen</strong></td><td>Listen without getting angry.</td></tr>
+          <tr><td><strong>2. Apologize</strong></td><td>If you made a mistake, say so.</td></tr>
+          <tr><td><strong>3. Find a solution</strong></td><td>Replace the product or give their money back.</td></tr>
+          <tr><td><strong>4. Learn</strong></td><td>Change what didn't work for next time.</td></tr>
+        </table>
+        <div class="tip">💡 Honesty: If a customer gives you too much money by mistake, give back what isn't yours. People will trust you, and they'll come back.</div>
+      `}
+    ],
+    quiz:[
+      {q:'Yon kliyan ba w twòp lajan pa erè. Kisa ki pi bon pou w fè?', q_en:'A customer gives you too much money by mistake. What is the best thing to do?', opts:['Kenbe l','Remèt li sa ki pa pou ou','Pa di anyen','Mande l plis'], opts_en:['Keep it','Give back what isn\'t yours','Say nothing','Ask for more'], correct:1, exp:'Onètete fè kliyan yo fè w konfyans.', exp_en:'Honesty makes customers trust you.'},
+      {q:'Kisa ki fè yon kliyan tounen?', q_en:'What makes a customer come back?', opts:['Bon kalite ak bon sèvis','Pri ki chanje chak jou','Lè ou fache','Lè ou bay move monnen'], opts_en:['Good quality and good service','Prices that change every day','When you get angry','When you give the wrong change'], correct:0, exp:'Yon kliyan ki kontan tounen, epi li mennen zanmi l.', exp_en:'A happy customer comes back and brings friends.'},
+      {q:'Yon kliyan di ji a pa t bon. Kisa pou w fè an premye?', q_en:"A customer says the juice wasn't good. What should you do first?", opts:['Fache','Di l ale','Koute l san fache','Pa janm vann ji ankò'], opts_en:['Get angry','Tell them to leave','Listen without getting angry','Never sell juice again'], correct:2, exp:'Koute an premye, apre sa chèche yon solisyon.', exp_en:'Listen first, then find a solution.'}
+    ]
+  },
+  { title:'Pwojè: yon ti biznis', title_en:'Project: planning a small business',
+    sections:[
+      {h:'6 etap yon plan', h_en:'The 6 steps of a plan', body:`
+        <p>Kounye a nou mete tout leson yo ansanm nan yon <strong>plan biznis</strong>:</p>
+        <table class="vocab-table">
+          <tr><td><strong>1</strong></td><td>Chwazi yon pwodwi moun bezwen oswa renmen.</td></tr>
+          <tr><td><strong>2</strong></td><td>Fè lis depans yo.</td></tr>
+          <tr><td><strong>3</strong></td><td>Kalkile konbyen chak pwodwi koute w.</td></tr>
+          <tr><td><strong>4</strong></td><td>Fikse yon pri ki pi wo pase sa l koute w.</td></tr>
+          <tr><td><strong>5</strong></td><td>Kenbe kont chak jou.</td></tr>
+          <tr><td><strong>6</strong></td><td>Mete yon pati benefis la sou kote.</td></tr>
+        </table>
+      `, body_en:`
+        <p>Now we put all the lessons together in a <strong>business plan</strong>:</p>
+        <table class="vocab-table">
+          <tr><td><strong>1</strong></td><td>Choose a product people need or like.</td></tr>
+          <tr><td><strong>2</strong></td><td>List the costs.</td></tr>
+          <tr><td><strong>3</strong></td><td>Work out how much each product costs you.</td></tr>
+          <tr><td><strong>4</strong></td><td>Set a price higher than what it costs you.</td></tr>
+          <tr><td><strong>5</strong></td><td>Keep records every day.</td></tr>
+          <tr><td><strong>6</strong></td><td>Put part of the profit aside.</td></tr>
+        </table>
+      `},
+      {h:'Egzanp: plan ji sitwon', h_en:'Example: a lemon juice plan', body:`
+        <table class="vocab-table">
+          <tr><td><strong>Pwodwi</strong></td><td>Ji sitwon</td></tr>
+          <tr><td><strong>Depans</strong></td><td>500 goud (sitwon, sik, gode) pou 10 gode</td></tr>
+          <tr><td><strong>Chak gode koute</strong></td><td>500 ÷ 10 = 50 goud</td></tr>
+          <tr><td><strong>Pri</strong></td><td>75 goud</td></tr>
+          <tr><td><strong>Si m vann tout</strong></td><td>750 − 500 = 250 goud benefis</td></tr>
+          <tr><td><strong>Benefis la</strong></td><td>100 goud ekonomi, 150 goud pou achte sitwon ak sik pwochen fwa</td></tr>
+        </table>
+        <div class="tip">💡 Aktivite: Ekri plan pa w nan yon kaye ak 6 etap yo, epi prezante l bay gwoup la nan antrènman samdi.</div>
+      `, body_en:`
+        <table class="vocab-table">
+          <tr><td><strong>Product</strong></td><td>Lemon juice</td></tr>
+          <tr><td><strong>Costs</strong></td><td>500 gourdes (lemons, sugar, cups) for 10 cups</td></tr>
+          <tr><td><strong>Each cup costs</strong></td><td>500 ÷ 10 = 50 gourdes</td></tr>
+          <tr><td><strong>Price</strong></td><td>75 gourdes</td></tr>
+          <tr><td><strong>If I sell them all</strong></td><td>750 − 500 = 250 gourdes profit</td></tr>
+          <tr><td><strong>The profit</strong></td><td>100 gourdes saved, 150 gourdes to buy lemons and sugar next time</td></tr>
+        </table>
+        <div class="tip">💡 Activity: Write your own plan in a notebook with the 6 steps, and present it to the group at Saturday training.</div>
+      `}
+    ],
+    activity:{type:'order', lines:true, words:['Chwazi yon pwodwi','Fè lis depans yo','Kalkile konbyen chak koute w','Fikse pri a','Kenbe kont chak jou','Mete yon pati benefis la sou kote'], words_en:['Choose a product','List the costs','Work out what each one costs you','Set the price','Keep records every day','Put part of the profit aside'], label:'Mete 6 etap plan an nan lòd', label_en:'Put the 6 steps of the plan in order'},
+    quiz:[
+      {q:'Ki premye bagay pou w konnen anvan ou fikse pri a?', q_en:'What is the first thing to know before you set the price?', opts:['Pri zanmi ou','Konbyen li koute w pou fè l','Koulè pwodwi a','Konbyen moun ki nan peyi a'], opts_en:["Your friend's price",'How much it costs you to make it','The color of the product','How many people live in the country'], correct:1, exp:'Pri a dwe pi wo pase sa l koute w.', exp_en:'The price must be higher than what it costs you.'},
+      {q:'Yon pate koute w 30 goud pou fè. Ki pri ki ka ba w yon ti benefis?', q_en:'A patty costs you 30 gourdes to make. Which price can give you a little profit?', opts:['20 goud','25 goud','30 goud','40 goud'], opts_en:['20 gourdes','25 gourdes','30 gourdes','40 gourdes'], correct:3, exp:'40 − 30 = 10 goud benefis chak pate.', exp_en:'40 − 30 = 10 gourdes profit per patty.'},
+      {q:'Ou fè 250 goud benefis. Ki pi bon bagay pou w fè?', q_en:'You made 250 gourdes profit. What is the best thing to do?', opts:['Mete yon pati sou kote, epi achte materyèl pou pwochen fwa','Depanse tout','Bay tout','Bliye l'], opts_en:['Put part aside, and buy supplies for next time','Spend it all','Give it all away','Forget about it'], correct:0, exp:'Konsa biznis la ka kontinye, epi ekonomi ou grandi.', exp_en:'That way the business can keep going, and your savings grow.'}
+    ]
+  },
+  { title:'Prete ak remèt', title_en:'Lending and borrowing',
+    sections:[
+      {h:'Lè ou prete lajan', h_en:'When you borrow money', body:`
+        <p>Lè ou prete lajan nan men yon moun, se yon <strong>pwomès</strong>: ou dwe remèt li nan dat ou te di.</p>
+        <table class="vocab-table">
+          <tr><td>✅</td><td>Prete sèlman sa ou ka remèt.</td></tr>
+          <tr><td>📅</td><td>Remèt nan dat ou te pwomèt.</td></tr>
+          <tr><td>🗣️</td><td>Si ou pa p ka remèt nan dat la, al pale ak moun nan <strong>anvan</strong> dat la. Pa kache.</td></tr>
+        </table>
+      `, body_en:`
+        <p>When you borrow money from someone, it's a <strong>promise</strong>: you must pay it back on the date you said.</p>
+        <table class="vocab-table">
+          <tr><td>✅</td><td>Borrow only what you can pay back.</td></tr>
+          <tr><td>📅</td><td>Pay it back on the date you promised.</td></tr>
+          <tr><td>🗣️</td><td>If you can't pay back on time, go talk to the person <strong>before</strong> the date. Don't hide.</td></tr>
+        </table>
+      `},
+      {h:'Lè yon moun mande w prete l', h_en:'When someone asks to borrow from you', body:`
+        <p>Yon zanmi mande w prete l 200 goud. Anvan ou di wi oswa non, mande tèt ou:</p>
+        <table class="vocab-table">
+          <tr><td>❓</td><td>Èske l ap ka remèt li?</td></tr>
+          <tr><td>❓</td><td>Èske m ka fè san lajan sa a si li pa remèt li?</td></tr>
+          <tr><td>✍️</td><td>Ekri: konbyen, ki moun, ak ki dat pou remèt.</td></tr>
+        </table>
+        <div class="tip">💡 Astis: Si ou pa sèten, pito pa prete. Ou ka di non avèk respè.</div>
+      `, body_en:`
+        <p>A friend asks to borrow 200 gourdes from you. Before you say yes or no, ask yourself:</p>
+        <table class="vocab-table">
+          <tr><td>❓</td><td>Will they be able to pay it back?</td></tr>
+          <tr><td>❓</td><td>Can I manage without this money if they don't pay it back?</td></tr>
+          <tr><td>✍️</td><td>Write down: how much, who, and the date to pay it back.</td></tr>
+        </table>
+        <div class="tip">💡 Tip: If you're not sure, it's better not to lend. You can say no respectfully.</div>
+      `}
+    ],
+    quiz:[
+      {q:'Ou prete 100 goud nan men yon zanmi. Kisa ki pi bon pou w fè?', q_en:'You borrow 100 gourdes from a friend. What is the best thing to do?', opts:['Bliye l','Tann li mande w plizyè fwa','Remèt li nan dat ou te pwomèt','Kache lè ou wè l'], opts_en:['Forget about it','Wait until they ask you several times','Pay it back on the date you promised','Hide when you see them'], correct:2, exp:'Yon prè se yon pwomès: remèt li alè.', exp_en:'A loan is a promise: pay it back on time.'},
+      {q:'Ou pa p ka remèt lajan an nan dat la. Kisa pou w fè?', q_en:"You can't pay the money back on the date. What should you do?", opts:['Kache','Pale ak moun nan anvan dat la','Pa reponn telefòn','Pa janm remèt li'], opts_en:['Hide','Talk to the person before the date','Not answer the phone','Never pay it back'], correct:1, exp:'Pale anvan dat la montre respè, epi moun nan ap toujou fè w konfyans.', exp_en:'Talking before the date shows respect, and the person will still trust you.'},
+      {q:'Kisa pou w ekri lè ou prete yon moun lajan?', q_en:'What should you write down when you lend someone money?', opts:['Konbyen, ki moun ak ki dat pou remèt','Sèlman non l','Anyen','Koulè biyè yo'], opts_en:['How much, who, and the date to pay back','Only their name','Nothing','The color of the banknotes'], correct:0, exp:'Lè li ekri, pa gen moun ki bliye.', exp_en:"When it's written down, nobody forgets."}
+    ]
+  }
+];
+
+TRACKS.lajan = {
+  key:'lajan', label:'Lajan ak Biznis', label_en:'Money & Business', emoji:'💰', color:'var(--green)',
+  lessons: LAJAN_ALL
+};
+
 
 const UI = {
   headerSub:{ht:'Yon pwogram aprantisaj pou timoun Running Revolution Ayiti — fonksyone san entènèt', en:'A learning program for Running Revolution Ayiti kids — works offline'},
@@ -2661,6 +3183,7 @@ const UI = {
   plisAllDone:{ht:'Tout fini — nouvo leson dimanch', en:'All done — new lessons on Sunday'},
   plisDoneMsg:{ht:'Ou fini tout leson Plis semèn sa a! Nouvo leson ap rive dimanch.', en:"You finished all of this week's Plus lessons! New lessons arrive on Sunday."},
   plisLockTitle:{ht:'Leson Plis ⭐', en:'Plus Lessons ⭐'},
+  lajanLocked:{ht:'Nouvo kou! Fini tout leson nan 3 kou yo pou debloke l. Leson sa yo bay pwen anplis 10 leson semèn nan.', en:'New course! Finish every lesson in the 3 courses to unlock it. These lessons give points on top of the 10 lessons a week.'},
   repeatNoPts:{ht:'👍 Bon revizyon! Ou te deja fè leson sa a, kidonk li pa bay pwen ankò. Chak leson bay pwen yon sèl fwa.', en:'👍 Good review! You already did this lesson, so it gives no more points. Each lesson gives points only once.'},
   writeCardText:{ht:'✍️ Sa m aprann semèn sa a: ekri 5 fraz sou sa ou aprann, epi genyen jiska 50 pwen!', en:'✍️ What I learned this week: write 5 sentences about what you learned and earn up to 50 points!'},
   writeBtn:{ht:'✍️ Ekri', en:'✍️ Write'},
@@ -2810,6 +3333,7 @@ function applyStaticText(){
   document.getElementById('write-sub').textContent = t('writeSub');
   document.getElementById('write-btn').textContent = t('writeBtn');
   for(let i=1;i<=5;i++) document.getElementById('write-l'+i).textContent = t('writeLabel').replace('{n}', i);
+  applyWritePrompt();
   document.getElementById('write-send').textContent = t('writeSend');
   renderWriteCard();
 }
@@ -2879,7 +3403,8 @@ function saveCurrentUserProgress(){
     python: Array.from(state.completed.python),
     plis: Array.from(state.completed.plis || []),
     angleplis: Array.from(state.completed.angleplis || []),
-    pythonplis: Array.from(state.completed.pythonplis || [])
+    pythonplis: Array.from(state.completed.pythonplis || []),
+    lajan: Array.from(state.completed.lajan || [])
   });
   persistAllUsersData();
 }
@@ -2890,7 +3415,7 @@ function saveCurrentUserProgress(){
    Nothing is lost offline: the queue waits until it can send.
 --------------------------------------------------------- */
 const BACKEND_URL = 'https://script.google.com/macros/s/AKfycbw3BJ1LlMHffmgt34SRndJiw3xx-kbeL1cCUGt8vPrGjOM1yzENQgZNPYS_9PUrIq8POw/exec';
-const APP_VERSION = '3.3';
+const APP_VERSION = '3.4';
 const QUEUE_KEY = 'aprann-ak-nou-queue-v1';
 const DEVICE_KEY = 'aprann-ak-nou-device-v1';
 function backendOn(){ return /^https:\/\/script\.google\.com\//.test(BACKEND_URL); }
@@ -3171,7 +3696,8 @@ function forgotPin(){
 /* --- v3: one permanent Kid ID per kid, kept in the Google Sheet --- */
 const TRACK_KEYS = ['konpite','angle','python'];
 const PLIS_KEYS = ['plis','angleplis','pythonplis'];   // v3.3: the "Plis" lessons (not part of the certificate)
-const ALL_KEYS = TRACK_KEYS.concat(PLIS_KEYS);
+const EXTRA_KEYS = ['lajan'];   // v3.4: Lajan ak Biznis — unlocks after the 3 courses, pays on top of the 10 a week
+const ALL_KEYS = TRACK_KEYS.concat(PLIS_KEYS, EXTRA_KEYS);
 // The right code was typed for a profile on this phone.
 async function afterLocalPin(key, code){
   const d = allUsersData[key];
@@ -3367,7 +3893,8 @@ function selectUser(key){
     python: new Set(saved.python || []),
     plis: new Set(saved.plis || []),
     angleplis: new Set(saved.angleplis || []),
-    pythonplis: new Set(saved.pythonplis || [])
+    pythonplis: new Set(saved.pythonplis || []),
+    lajan: new Set(saved.lajan || [])
   };
   if(!allUsersData[key]) saveCurrentUserProgress();
   updateUserBadge();
@@ -3693,6 +4220,35 @@ async function sendQuestion(){
    ones: 10 points each, added to that week by the sheet.
 --------------------------------------------------------- */
 const WRITE_FROM = '2026-11-15', WRITE_MIN_WORDS = 60, WRITE_KEY = 'aprann-ak-nou-write-v1';
+// v3.4: some weeks have their own writing question (the week's Sunday ➜ question). Other weeks: "Sa m aprann semèn sa a".
+const WRITE_PROMPTS = {
+  '2026-11-22': {
+    card:{ht:'✍️ Kesyon semèn sa a: kijan ou t ap sèvi ak sa ou aprann nan aplikasyon an pou ede rebati Dorigol? Ekri 5 fraz epi genyen jiska 50 pwen!', en:"✍️ This week's question: how would you use what you learned in the app to help rebuild Dorigol? Write 5 sentences and earn up to 50 points!"},
+    title:{ht:'✍️ Ede rebati Dorigol', en:'✍️ Help rebuild Dorigol'},
+    sub:{ht:'Si ou te ka itilize YON sèl bagay ou aprann nan aplikasyon an nan lavi reyèl, kijan ou t ap sèvi avè l pou ede rebati Dorigol? Ekri 5 fraz ak pwòp mo pa w. Ou ka ekri an kreyòl, an franse oswa an angle. Pa enkyete w pou gramè a! Omwen 60 mo an tou. Chak fraz nou aksepte = 10 pwen.', en:"If you could use ONE thing you learned in the app in real life, how would you use it to help rebuild Dorigol? Write 5 sentences in your own words. You can write in Kreyòl, French or English. Don't worry about grammar! At least 60 words in all. Each sentence we accept = 10 points."},
+    hints:[
+      {ht:'Ki bagay ou chwazi? (egzanp: Excel, Angle, Python, chèche sou entènèt, lajan…)', en:'What did you choose? (for example: Excel, English, Python, searching online, money…)'},
+      {ht:'Kisa ou te aprann sou li nan aplikasyon an?', en:'What did you learn about it in the app?'},
+      {ht:'Ki pwoblèm nan Dorigol li ka ede rezoud?', en:'What problem in Dorigol could it help solve?'},
+      {ht:'Kijan ou t ap fè l, etap pa etap?', en:'How would you do it, step by step?'},
+      {ht:'Kisa sa t ap chanje pou moun yo?', en:'What would it change for people?'}
+    ]
+  }
+};
+function writePromptText(field, i){
+  const p = WRITE_PROMPTS[thisWeek()]; if(!p) return '';
+  const e = (field==='hints') ? (p.hints||[])[i] : p[field]; if(!e) return '';
+  return e[lang] !== undefined ? e[lang] : e.ht;
+}
+function applyWritePrompt(){
+  const ti = document.getElementById('write-title'); if(!ti) return;
+  ti.textContent = writePromptText('title') || t('writeTitle');
+  document.getElementById('write-sub').textContent = writePromptText('sub') || t('writeSub');
+  for(let i=1;i<=5;i++){
+    const h = writePromptText('hints', i-1);
+    document.getElementById('write-l'+i).textContent = t('writeLabel').replace('{n}', i) + (h ? ': ' + h : '');
+  }
+}
 let writeBusy = false;
 function wordsIn(txt){ return String(txt||'').trim().split(/\s+/).filter(w=>/[A-Za-z0-9\u00C0-\u024F]/.test(w)).length; }
 function writeLocalSent(){ try{ return JSON.parse(localStorage.getItem(WRITE_KEY)||'{}'); }catch(e){ return {}; } }
@@ -3708,7 +4264,7 @@ function renderWriteCard(){
   if(!state.currentUser){ card.style.display='none'; return; }
   const w = writeState();
   card.style.display = '';
-  let txt = t('writeCardText');
+  let txt = writePromptText('card') || t('writeCardText');
   if(!w.open) txt = t('writeSoon');
   else if(w.sent) txt = w.ticks ? t('writePts').replace('{n}', w.ticks).replace('{p}', w.ticks*10) : t('writeDone');
   document.getElementById('write-card-text').textContent = txt;
@@ -3724,6 +4280,7 @@ function writeCount(){
   return n;
 }
 function renderWrite(){
+  applyWritePrompt();
   const w = writeState();
   const st = document.getElementById('write-status'), form = document.getElementById('write-form');
   let msg = '';
@@ -4021,6 +4578,14 @@ function renderTrackCards(){
       }
       if(!total) return;
     }
+    if(EXTRA_KEYS.includes(track.key) && !isAllComplete()){
+      const lock = document.createElement('div');
+      lock.className = 'track-card locked';
+      lock.style.setProperty('--track-color', track.color);
+      lock.innerHTML = '<span class="emoji">🔒</span><h3>'+track.emoji+' '+L(track,'label')+'</h3><p>'+t('lajanLocked')+'</p>';
+      container.appendChild(lock);
+      return;
+    }
     const done = state.completed[track.key].size;
     const pct = Math.round((done/total)*100);
     const complete = done>=total;
@@ -4034,6 +4599,7 @@ function renderTrackCards(){
       <p>${fmtLessonCount(total)}</p>
       <div class="progress-bar"><div style="width:${pct}%;background:${track.color}"></div></div>
       <p class="progress-label">${fmtProgress(done,total)}</p>
+      ${(EXTRA_KEYS.includes(track.key) && !complete && !done) ? '<span class="cert-pill">⭐ '+t('plisNew')+'</span>' : ''}
       ${PLIS_KEYS.includes(track.key) ? (complete ? '<span class="cert-pill">✅ '+t('plisAllDone')+'</span>' : '<span class="cert-pill">⭐ '+t('plisNew')+'</span>') : (complete?'<span class="cert-pill">🏆 '+(lang==='en'?'Certified':'Sètifye')+'</span>':'')}
     `;
     container.appendChild(card);
@@ -4411,11 +4977,12 @@ function finishLesson(){
   if(!fast && newPay){
     // v3.3: pays only the first time: 10 + up to 6 for the quiz; 10 lessons with points a week
     if(!grec.b){
-      if(WEEK_LESSONS && !ws.counted.includes(key) && ws.counted.length >= WEEK_LESSONS){ wcapped = true; earned = awardPoints(0); }
+      const capFree = EXTRA_KEYS.includes(track.key);   // v3.4: money lessons pay on top of the 10 a week
+      if(!capFree && WEEK_LESSONS && !ws.counted.includes(key) && ws.counted.length >= WEEK_LESSONS){ wcapped = true; earned = awardPoints(0); }
       else {
         lessonPts = 10 + (quizLen ? Math.round(QUIZ_PTS * Math.min(correct, quizLen) / quizLen) : 0);
         grec.b = 1; grec.q = Math.max(grec.q, 2*correct);
-        if(!ws.counted.includes(key)) ws.counted.push(key);
+        if(!capFree && !ws.counted.includes(key)) ws.counted.push(key);
         earned = awardPoints(lessonPts);
       }
     } else earned = awardPoints(0);   // done before: no points, but still a day of work (+2 the first time today)

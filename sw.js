@@ -1,5 +1,5 @@
 // Aprann Ak Nou! offline cache. Bump VERSION when you update index.html.
-const VERSION = 'aprann-v3.3b';
+const VERSION = 'aprann-v3.4';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
