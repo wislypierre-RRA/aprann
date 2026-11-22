@@ -2472,6 +2472,439 @@ print(average([5, 8, 3, 6]))</code>
   ];
 })();
 
+/* ---------------------------------------------------------
+   v3.5: 6 more Angle Plis + 6 more Python Plis lessons
+   (3 + 3 open Sun Nov 22, 3 + 3 open Sun Nov 29).
+   Added at the END of the lists (the lesson number is the kid's progress).
+--------------------------------------------------------- */
+(function(){
+  const jobs = [['Pwofesè','Teacher'],['Doktè','Doctor'],['Enfimyè','Nurse'],['Agrikiltè','Farmer'],['Chofè','Driver'],['Mekanisyen','Mechanic'],['Machann','Seller'],['Enjenyè','Engineer']];
+  const jobSay = [['Kisa ou vle fè pita?','What do you want to be?'],['Mwen vle vin enfimyè','I want to be a nurse'],['Manman m se machann','My mother is a seller'],['Li travay nan yon lopital','She works in a hospital'],['Mwen renmen ede moun','I like to help people']];
+  const home = [['Kay','House'],['Kizin','Kitchen'],['Chanm','Bedroom'],['Salon','Living room'],['Twalèt','Bathroom'],['Lakou','Yard'],['Pòt','Door'],['Fenèt','Window']];
+  const homeTalk = [
+    ['Jo','Where is your mother?','Kote manman ou?'],
+    ['Mika','She is in the kitchen.','Li nan kizin nan.'],
+    ['Jo','Where is the water?','Kote dlo a ye?'],
+    ['Mika','It is in the yard, near the door.','Li nan lakou a, toupre pòt la.']
+  ];
+  const sick = [['Mwen malad','I am sick'],['Tèt mwen fè m mal','I have a headache'],['Vant mwen fè m mal','I have a stomachache'],['Mwen gen lafyèv','I have a fever'],['Mwen bouke','I am tired'],['Mwen bezwen wè yon doktè','I need to see a doctor']];
+  const clinic = [
+    ['Nurse','Hello. What is wrong?','Bonjou. Sa k pa bon?'],
+    ['Roz','I have a headache and a fever.','Tèt mwen fè m mal e mwen gen lafyèv.'],
+    ['Nurse','Drink water and rest.','Bwè dlo epi repoze w.'],
+    ['Roz','Thank you, nurse.','Mèsi, enfimyè.']
+  ];
+  const tens = [['Ven (20)','Twenty'],['Trant (30)','Thirty'],['Karant (40)','Forty'],['Senkant (50)','Fifty'],['Swasant (60)','Sixty'],['Swasanndis (70)','Seventy'],['Katreven (80)','Eighty'],['Katrevendis (90)','Ninety'],['San (100)','One hundred']];
+  const mixed = [['21','Twenty-one'],['35','Thirty-five'],['48','Forty-eight'],['63','Sixty-three'],['75','Seventy-five'],['99','Ninety-nine']];
+  const feel = [['Kontan','Happy'],['Tris','Sad'],['Bouke','Tired'],['Fache','Angry'],['Pè','Scared'],['Eksite','Excited'],['Fyè','Proud']];
+  const feelSay = [['Kijan ou santi w?','How do you feel?'],['Mwen kontan jodi a','I am happy today'],['Mwen fyè de ou!','I am proud of you!'],['Pa pè','Don\'t be scared'],['Mwen eksite pou samdi','I am excited for Saturday']];
+  const dir = [['Agoch','Left'],['Adwat','Right'],['Tou dwat','Straight'],['Toupre','Near'],['Lwen','Far'],['Devan','In front of'],['Dèyè','Behind'],['Bò kote','Next to']];
+  const road = [
+    ['Jo','Excuse me, where is the school?','Eskize m, kote lekòl la ye?'],
+    ['Nadia','Go straight, then turn left.','Ale tou dwat, epi vire agoch.'],
+    ['Jo','Is it far?','Èske li lwen?'],
+    ['Nadia','No, it is near. It is next to the church.','Non, li toupre. Li bò kote legliz la.']
+  ];
+  ANGLE_PLIS_ALL.push(
+    { from:'2026-11-22',
+      title:'Travay ak Metye (Jobs)', title_en:'Jobs (Travay ak Metye)',
+      sections:[
+        {h:'Metye yo', h_en:'Jobs', body: vt('Kreyòl','Angle',jobs), body_en: vt('Kreyòl','English',jobs)},
+        {h:'Pale sou travay', h_en:'Talking about work',
+          body: vt('Kreyòl','Angle',jobSay)+'<div class="tip">💡 An Angle, nou mete <strong>a</strong> devan metye a: <em>a nurse</em>, <em>a doctor</em>. Devan yon son a, e, i, o, u, nou mete <strong>an</strong>: <em>an engineer</em>.</div>',
+          body_en: vt('Kreyòl','English',jobSay)+'<div class="tip">💡 In English, we put <strong>a</strong> before the job: <em>a nurse</em>, <em>a doctor</em>. Before an a, e, i, o, u sound, we put <strong>an</strong>: <em>an engineer</em>.</div>'}
+      ],
+      activity:{type:'order', words:['I','want','to','be','a','doctor'], label:'Mete mo yo nan lòd pou di: "Mwen vle vin doktè"', label_en:'Put the words in order to say: "I want to be a doctor"'},
+      quiz:[
+        {q:"Kijan yo di 'Agrikiltè' an Angle?", q_en:"How do you say 'Agrikiltè' in English?", opts:['Driver','Farmer','Teacher','Nurse'], correct:1, exp:"'Farmer' vle di agrikiltè.", exp_en:"'Farmer' means agrikiltè."},
+        {q:"Kisa 'What do you want to be?' vle di?", q_en:"What does 'What do you want to be?' mean in Kreyòl?", opts:['Kisa ou vle fè pita?','Ki kote ou rete?','Kijan ou rele?','Konbyen sa koute?'], correct:0, exp:"Se konsa yo mande ki metye ou vle fè pita.", exp_en:"That's how people ask what job you want to do later."},
+        {q:'Ki fraz ki kòrèk?', q_en:'Which sentence is correct?', opts:['I want to be a engineer','I want be engineer','I want to be an engineer','I am want engineer'], correct:2, exp:"'Engineer' kòmanse ak son e, kidonk nou di 'an engineer'.", exp_en:"'Engineer' starts with an e sound, so we say 'an engineer'."}
+      ]
+    },
+    { from:'2026-11-22',
+      title:'Lakay Mwen (My Home)', title_en:'My Home (Lakay Mwen)',
+      sections:[
+        {h:'Pati nan yon kay', h_en:'Parts of a home', body: vt('Kreyòl','Angle',home), body_en: vt('Kreyòl','English',home)},
+        {h:'Jo vizite Mika', h_en:'Jo visits Mika',
+          body:'<p>Li konvèsasyon an. Peze 🔊 pou tande chak fraz an Angle, epi repete l byen fò!</p>'+dlg(homeTalk,false)+'<div class="tip">💡 An Angle, nou mete <strong>the</strong> devan kote a: <em>in the kitchen</em>, <em>in the yard</em>.</div>',
+          body_en:'<p>Read the conversation. Tap 🔊 to hear each sentence in English, then repeat it out loud!</p>'+dlg(homeTalk,true)+'<div class="tip">💡 In English, we put <strong>the</strong> before the place: <em>in the kitchen</em>, <em>in the yard</em>.</div>'}
+      ],
+      activity:{type:'order', words:['She','is','in','the','kitchen'], label:'Mete mo yo nan lòd pou di: "Li nan kizin nan"', label_en:'Put the words in order to say: "She is in the kitchen"'},
+      quiz:[
+        {q:"Kijan yo di 'Kizin' an Angle?", q_en:"How do you say 'Kizin' in English?", opts:['Bedroom','Yard','Kitchen','Window'], correct:2, exp:"'Kitchen' vle di kizin.", exp_en:"'Kitchen' means kizin."},
+        {q:'Nan konvèsasyon an, ki kote dlo a ye?', q_en:'In the conversation, where is the water?', opts:['Nan kizin nan','Nan lakou a, toupre pòt la','Nan chanm nan','Sou tab la'], opts_en:['In the kitchen','In the yard, near the door','In the bedroom','On the table'], correct:1, exp:"Mika di: 'It is in the yard, near the door.'", exp_en:"Mika says: 'It is in the yard, near the door.'"},
+        {q:"Kisa 'Window' ye an Kreyòl?", q_en:"What is 'Window' in Kreyòl?", opts:['Pòt','Kay','Twalèt','Fenèt'], correct:3, exp:"'Window' vle di fenèt. 'Door' vle di pòt.", exp_en:"'Window' means fenèt. 'Door' means pòt."}
+      ]
+    },
+    { from:'2026-11-22',
+      title:'Lè Ou Malad (When You Are Sick)', title_en:'When You Are Sick (Lè Ou Malad)',
+      sections:[
+        {h:'Di sa k pa bon', h_en:'Saying what is wrong',
+          body: vt('Kreyòl','Angle',sick)+'<div class="tip">💡 An Angle, nou di <strong>I have</strong> pou yon doulè: <em>I have a headache</em>, <em>I have a fever</em>.</div>',
+          body_en: vt('Kreyòl','English',sick)+'<div class="tip">💡 In English, we say <strong>I have</strong> for a pain: <em>I have a headache</em>, <em>I have a fever</em>.</div>'},
+        {h:'Nan klinik la', h_en:'At the clinic',
+          body:'<p>Roz pa santi l byen. Li ale wè enfimyè a. Peze 🔊 pou tande chak fraz an Angle!</p>'+dlg(clinic,false),
+          body_en:'<p>Roz doesn\'t feel well. She goes to see the nurse. Tap 🔊 to hear each sentence in English!</p>'+dlg(clinic,true)}
+      ],
+      activity:{type:'order', words:['I','need','to','see','a','doctor'], label:'Mete mo yo nan lòd pou di: "Mwen bezwen wè yon doktè"', label_en:'Put the words in order to say: "I need to see a doctor"'},
+      quiz:[
+        {q:"Kijan ou di 'Mwen gen lafyèv' an Angle?", q_en:"How do you say 'Mwen gen lafyèv' in English?", opts:['I am tired','I have a fever','I am hungry','I have a book'], correct:1, exp:"'Fever' vle di lafyèv.", exp_en:"'Fever' means lafyèv."},
+        {q:"Kisa 'I have a headache' vle di?", q_en:"What does 'I have a headache' mean in Kreyòl?", opts:['Vant mwen fè m mal','Mwen bouke','Tèt mwen fè m mal','Mwen grangou'], correct:2, exp:"'Head' vle di tèt. 'Headache' se lè tèt ou fè ou mal.", exp_en:"'Head' means tèt. A 'headache' is when your head hurts."},
+        {q:'Nan konvèsasyon an, kisa enfimyè a di Roz fè?', q_en:'In the conversation, what does the nurse tell Roz to do?', opts:['Kouri','Bwè dlo epi repoze l','Manje bonbon','Ale lekòl'], opts_en:['Run','Drink water and rest','Eat candy','Go to school'], correct:1, exp:"Enfimyè a di: 'Drink water and rest.'", exp_en:"The nurse says: 'Drink water and rest.'"}
+      ]
+    },
+    { from:'2026-11-29',
+      title:'Nimewo 20 rive 100 (Numbers)', title_en:'Numbers 20 to 100 (Nimewo)',
+      sections:[
+        {h:'Dizèn yo', h_en:'The tens', body: vt('Kreyòl','Angle',tens), body_en: vt('Kreyòl','English',tens)},
+        {h:'Mete yo ansanm', h_en:'Putting them together',
+          body:'<p>Pou fè lòt nimewo yo, mete dizèn nan, yon ti tirè, epi nimewo a: <strong>twenty-one</strong> (21), <strong>forty-eight</strong> (48).</p>'+vt('Nimewo','Angle',mixed)+'<div class="tip">💡 Atansyon: <strong>forty</strong> (40) pa gen <em>u</em>, menm si <strong>four</strong> (4) genyen youn.</div>',
+          body_en:'<p>To make the other numbers, put the tens, a small hyphen, then the number: <strong>twenty-one</strong> (21), <strong>forty-eight</strong> (48).</p>'+vt('Number','English',mixed)+'<div class="tip">💡 Careful: <strong>forty</strong> (40) has no <em>u</em>, even though <strong>four</strong> (4) has one.</div>'}
+      ],
+      activity:{type:'order', words:['It','costs','seventy-five','gourdes'], label:'Mete mo yo nan lòd pou di: "Li koute 75 goud"', label_en:'Put the words in order to say: "It costs 75 gourdes"'},
+      quiz:[
+        {q:'Kijan yo ekri 40 an Angle?', q_en:'How do you write 40 in English?', opts:['Fourteen','Fourty','Forty','Four'], correct:2, exp:"40 se 'forty', san u. 'Fourteen' se 14.", exp_en:"40 is 'forty', with no u. 'Fourteen' is 14."},
+        {q:"Ki nimewo 'sixty-three' ye?", q_en:"Which number is 'sixty-three'?", opts:['36','63','16','73'], correct:1, exp:"Sixty = 60, three = 3: 63.", exp_en:'Sixty = 60, three = 3: 63.'},
+        {q:"Machann nan di 'ninety gourdes'. Konbyen goud sa ye?", q_en:"The seller says 'ninety gourdes'. How many gourdes is that?", opts:['90','19','9','99'], correct:0, exp:"'Ninety' se 90. 'Nineteen' se 19.", exp_en:"'Ninety' is 90. 'Nineteen' is 19."}
+      ]
+    },
+    { from:'2026-11-29',
+      title:'Santiman (Feelings)', title_en:'Feelings (Santiman)',
+      sections:[
+        {h:'Kijan ou santi w?', h_en:'How do you feel?', body: vt('Kreyòl','Angle',feel), body_en: vt('Kreyòl','English',feel)},
+        {h:'Fraz sou santiman', h_en:'Sentences about feelings',
+          body: vt('Kreyòl','Angle',feelSay)+'<div class="tip">💡 An Kreyòl nou di <em>Mwen kontan</em>. An Angle, fòk ou mete <strong>am</strong>: <em>I am happy</em>.</div>',
+          body_en: vt('Kreyòl','English',feelSay)+'<div class="tip">💡 In Kreyòl we say <em>Mwen kontan</em>. In English, you must add <strong>am</strong>: <em>I am happy</em>.</div>'}
+      ],
+      activity:{type:'order', words:['I','am','proud','of','you'], label:'Mete mo yo nan lòd pou di: "Mwen fyè de ou"', label_en:'Put the words in order to say: "I am proud of you"'},
+      quiz:[
+        {q:"Kijan yo di 'Tris' an Angle?", q_en:"How do you say 'Tris' in English?", opts:['Happy','Angry','Proud','Sad'], correct:3, exp:"'Sad' vle di tris. 'Happy' vle di kontan.", exp_en:"'Sad' means tris. 'Happy' means kontan."},
+        {q:'Ou fèk genyen yon konpetisyon. Ki fraz ki pi bon?', q_en:'You just won a competition. Which sentence fits best?', opts:['I am sad','I am happy','I am scared','I am sick'], correct:1, exp:"Lè ou genyen, ou kontan: 'I am happy'.", exp_en:"When you win, you're happy: 'I am happy'."},
+        {q:"Kisa 'How do you feel?' vle di?", q_en:"What does 'How do you feel?' mean in Kreyòl?", opts:['Kijan ou santi w?','Ki laj ou?','Ki kote ou ye?','Kisa ou manje?'], correct:0, exp:"'Feel' vle di santi.", exp_en:"'Feel' means santi."}
+      ]
+    },
+    { from:'2026-11-29',
+      title:'Direksyon (Directions)', title_en:'Directions (Direksyon)',
+      sections:[
+        {h:'Mo pou montre chemen', h_en:'Words for giving directions', body: vt('Kreyòl','Angle',dir), body_en: vt('Kreyòl','English',dir)},
+        {h:'Kote lekòl la ye?', h_en:'Where is the school?',
+          body:'<p>Jo pa konnen kote lekòl la ye. Li mande Nadia. Peze 🔊 pou tande chak fraz an Angle!</p>'+dlg(road,false)+'<div class="tip">💡 <strong>Turn left</strong> = vire agoch. <strong>Turn right</strong> = vire adwat.</div>',
+          body_en:'<p>Jo doesn\'t know where the school is. He asks Nadia. Tap 🔊 to hear each sentence in English!</p>'+dlg(road,true)+'<div class="tip">💡 <strong>Turn left</strong> = vire agoch. <strong>Turn right</strong> = vire adwat.</div>'}
+      ],
+      activity:{type:'order', words:['Go','straight','then','turn','left'], label:'Mete mo yo nan lòd pou di: "Ale tou dwat, epi vire agoch"', label_en:'Put the words in order to say: "Go straight, then turn left"'},
+      quiz:[
+        {q:"Kijan yo di 'Agoch' an Angle?", q_en:"How do you say 'Agoch' in English?", opts:['Right','Straight','Left','Near'], correct:2, exp:"'Left' vle di agoch. 'Right' vle di adwat.", exp_en:"'Left' means agoch. 'Right' means adwat."},
+        {q:'Nan konvèsasyon an, ki kote lekòl la ye?', q_en:'In the conversation, where is the school?', opts:['Lwen, dèyè mache a','Toupre, bò kote legliz la','Adwat, devan kay la','Nan lakou a'], opts_en:['Far, behind the market','Near, next to the church','On the right, in front of the house','In the yard'], correct:1, exp:"Nadia di: 'It is near. It is next to the church.'", exp_en:"Nadia says: 'It is near. It is next to the church.'"},
+        {q:"Kisa 'Is it far?' vle di?", q_en:"What does 'Is it far?' mean in Kreyòl?", opts:['Èske li lwen?','Èske li cho?','Èske li bon?','Èske li chè?'], correct:0, exp:"'Far' vle di lwen. 'Near' vle di toupre.", exp_en:"'Far' means lwen. 'Near' means toupre."}
+      ]
+    }
+  );
+
+  const sheet = (h, rows)=>'<table class="vocab-table"><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table>';
+  PYTHON_PLIS_ALL.push(
+    { from:'2026-11-22',
+      title:'Chèche nan yon lis: in ak len()', title_en:'Searching a list: in and len()',
+      sections:[
+        {h:'Konbyen? Èske li ladan?', h_en:'How many? Is it in there?', body:`
+          <code class="block">fwi = ["mango", "zoranj", "bannann"]
+print(len(fwi))
+print("mango" in fwi)
+print("kokoye" in fwi)</code>
+          <p>Kòd sa a ap montre:</p>
+          <code class="block">3
+True
+False</code>
+          ${sheet(['Kòd','Sa li fè'],[['<code>len(fwi)</code>','Konte konbyen bagay ki nan lis la'],['<code>"mango" in fwi</code>','Reponn <strong>True</strong> (vre) si "mango" nan lis la, <strong>False</strong> (fo) si li pa ladan']])}
+        `, body_en:`
+          <code class="block">fruits = ["mango", "orange", "banana"]
+print(len(fruits))
+print("mango" in fruits)
+print("coconut" in fruits)</code>
+          <p>This code will show:</p>
+          <code class="block">3
+True
+False</code>
+          ${sheet(['Code','What it does'],[['<code>len(fruits)</code>','Counts how many things are in the list'],['<code>"mango" in fruits</code>','Answers <strong>True</strong> if "mango" is in the list, <strong>False</strong> if it isn\'t']])}
+        `},
+        {h:'in ak if', h_en:'in with if', body:`
+          <code class="block">fwi = ["mango", "zoranj", "bannann"]
+if "zoranj" in fwi:
+    print("Nou gen zoranj!")
+else:
+    print("Pa gen zoranj.")</code>
+          <p>Kòd sa a ap montre: <code>Nou gen zoranj!</code></p>
+          <div class="tip">💡 Python wè diferans ant majiskil ak miniskil: <code>"Mango"</code> pa menm ak <code>"mango"</code>.</div>
+        `, body_en:`
+          <code class="block">fruits = ["mango", "orange", "banana"]
+if "orange" in fruits:
+    print("We have oranges!")
+else:
+    print("No oranges.")</code>
+          <p>This code will show: <code>We have oranges!</code></p>
+          <div class="tip">💡 Python sees the difference between capital and small letters: <code>"Mango"</code> is not the same as <code>"mango"</code>.</div>
+        `}
+      ],
+      activity:{type:'typing', target:'print("mango" in fwi)', target_en:'print("mango" in fruits)', label:'Tape kòd ki chèche "mango" nan lis la', label_en:'Type the code that looks for "mango" in the list'},
+      quiz:[
+        {q:'Kisa kòd sa a ap montre?\n\nnon = ["Roz", "Jo", "Mika"]\nprint(len(non))', q_en:'What will this code show?\n\nnames = ["Roz", "Jo", "Mika"]\nprint(len(names))', opts:['2','Roz','3','4'], correct:2, exp:'Gen 3 non nan lis la.', exp_en:'There are 3 names in the list.'},
+        {q:'Kisa kòd sa a ap montre?\n\nfwi = ["mango", "zoranj"]\nprint("kokoye" in fwi)', q_en:'What will this code show?\n\nfruits = ["mango", "orange"]\nprint("coconut" in fruits)', opts:['kokoye','True','Error','False'], opts_en:['coconut','True','Error','False'], correct:3, exp:'Pa gen kokoye nan lis la, kidonk se False.', exp_en:"There's no coconut in the list, so it's False."},
+        {q:'Kisa kòd sa a ap montre?\n\nprint("Mango" in ["mango", "zoranj"])', q_en:'What will this code show?\n\nprint("Mango" in ["mango", "orange"])', opts:['True','False','Mango','2'], correct:1, exp:'"Mango" gen yon M majiskil, men lis la gen "mango" ak m miniskil.', exp_en:'"Mango" has a capital M, but the list has "mango" with a small m.'}
+      ]
+    },
+    { from:'2026-11-22',
+      title:'Bouk while: repete jiskaske…', title_en:'The while loop: repeat until…',
+      sections:[
+        {h:'Yon bouk ki tann', h_en:'A loop that waits', body:`
+          <p>Bouk <code>while</code> repete toutotan yon kondisyon vre:</p>
+          <code class="block">konte = 3
+while konte > 0:
+    print(konte)
+    konte = konte - 1
+print("Ale!")</code>
+          <p>Kòd sa a ap montre:</p>
+          <code class="block">3
+2
+1
+Ale!</code>
+          <div class="tip">💡 Atansyon: si ou bliye <code>konte = konte - 1</code>, konte rete 3 pou tout tan, epi bouk la pa janm sispann!</div>
+        `, body_en:`
+          <p>The <code>while</code> loop repeats as long as a condition is true:</p>
+          <code class="block">count = 3
+while count > 0:
+    print(count)
+    count = count - 1
+print("Go!")</code>
+          <p>This code will show:</p>
+          <code class="block">3
+2
+1
+Go!</code>
+          <div class="tip">💡 Careful: if you forget <code>count = count - 1</code>, count stays 3 forever, and the loop never stops!</div>
+        `},
+        {h:'Konbyen semèn pou ekonomize?', h_en:'How many weeks to save?', body:`
+          <code class="block">ekonomi = 0
+semèn = 0
+while ekonomi < 300:
+    ekonomi = ekonomi + 100
+    semèn = semèn + 1
+print(semèn)</code>
+          <p>Kòd sa a ap montre <code>3</code>: apre 3 semèn, ekonomi an rive 300 goud.</p>
+        `, body_en:`
+          <code class="block">savings = 0
+weeks = 0
+while savings < 300:
+    savings = savings + 100
+    weeks = weeks + 1
+print(weeks)</code>
+          <p>This code will show <code>3</code>: after 3 weeks, the savings reach 300 gourdes.</p>
+        `}
+      ],
+      activity:{type:'order', lines:true, words:['konte = 3','while konte > 0:','    print(konte)','    konte = konte - 1'], words_en:['count = 3','while count > 0:','    print(count)','    count = count - 1'], label:'Mete liy kòd yo nan lòd pou konte 3, 2, 1', label_en:'Put the lines of code in order to count 3, 2, 1'},
+      quiz:[
+        {q:'Kisa kòd sa a ap montre?\n\nn = 2\nwhile n > 0:\n&nbsp;&nbsp;&nbsp;&nbsp;print(n)\n&nbsp;&nbsp;&nbsp;&nbsp;n = n - 1', q_en:'What will this code show?\n\nn = 2\nwhile n > 0:\n&nbsp;&nbsp;&nbsp;&nbsp;print(n)\n&nbsp;&nbsp;&nbsp;&nbsp;n = n - 1', opts:['1 epi 2','Anyen','2 epi 1','2, 1 epi 0'], opts_en:['1 then 2','Nothing','2 then 1','2, 1 then 0'], correct:2, exp:'n kòmanse a 2, apre sa 1. Lè n rive 0, bouk la sispann san l pa montre 0.', exp_en:'n starts at 2, then 1. When n reaches 0, the loop stops without showing 0.'},
+        {q:'Kisa k rive si ou bliye n = n - 1 nan yon bouk while n > 0?', q_en:'What happens if you forget n = n - 1 in a while n > 0 loop?', opts:['Bouk la pa kòmanse','Bouk la pa janm sispann','Li efase n','Li montre 0'], opts_en:["The loop doesn't start",'The loop never stops','It deletes n','It shows 0'], correct:1, exp:'n pa janm chanje, kidonk n > 0 toujou vre.', exp_en:'n never changes, so n > 0 is always true.'},
+        {q:'Kisa kòd sa a ap montre?\n\nekonomi = 0\nsemèn = 0\nwhile ekonomi < 200:\n&nbsp;&nbsp;&nbsp;&nbsp;ekonomi = ekonomi + 50\n&nbsp;&nbsp;&nbsp;&nbsp;semèn = semèn + 1\nprint(semèn)', q_en:'What will this code show?\n\nsavings = 0\nweeks = 0\nwhile savings < 200:\n&nbsp;&nbsp;&nbsp;&nbsp;savings = savings + 50\n&nbsp;&nbsp;&nbsp;&nbsp;weeks = weeks + 1\nprint(weeks)', opts:['2','4','5','200'], correct:1, exp:'50, 100, 150, 200: 4 semèn.', exp_en:'50, 100, 150, 200: 4 weeks.'}
+      ]
+    },
+    { from:'2026-11-22',
+      title:'Diksyonè: yon non pou chak valè', title_en:'Dictionaries: a name for each value',
+      sections:[
+        {h:'Lis pri boutik la', h_en:"The shop's price list", body:`
+          <p>Yon <strong>diksyonè</strong> (<em>dictionary</em>) mete yon <strong>kle</strong> ak yon <strong>valè</strong> ansanm, tankou yon lis pri:</p>
+          <code class="block">pri = {"diri": 250, "pwa": 200, "lwil": 150}
+print(pri["pwa"])</code>
+          <p>Kòd sa a ap montre <code>200</code>.</p>
+          ${sheet(['Kle','Valè'],[['"diri"','250'],['"pwa"','200'],['"lwil"','150']])}
+        `, body_en:`
+          <p>A <strong>dictionary</strong> puts a <strong>key</strong> and a <strong>value</strong> together, like a price list:</p>
+          <code class="block">prices = {"rice": 250, "beans": 200, "oil": 150}
+print(prices["beans"])</code>
+          <p>This code will show <code>200</code>.</p>
+          ${sheet(['Key','Value'],[['"rice"','250'],['"beans"','200'],['"oil"','150']])}
+        `},
+        {h:'Chanje ak ajoute', h_en:'Changing and adding', body:`
+          <code class="block">pri["diri"] = 275
+pri["sik"] = 100
+print(pri)</code>
+          <p>Kòd sa a ap montre:</p>
+          <code class="block">{'diri': 275, 'pwa': 200, 'lwil': 150, 'sik': 100}</code>
+          <div class="tip">💡 Si kle a deja la, valè a chanje. Si li pa la, Python ajoute l.</div>
+        `, body_en:`
+          <code class="block">prices["rice"] = 275
+prices["sugar"] = 100
+print(prices)</code>
+          <p>This code will show:</p>
+          <code class="block">{'rice': 275, 'beans': 200, 'oil': 150, 'sugar': 100}</code>
+          <div class="tip">💡 If the key is already there, its value changes. If it isn't, Python adds it.</div>
+        `}
+      ],
+      activity:{type:'typing', target:'print(pri["diri"])', target_en:'print(prices["rice"])', label:'Tape kòd ki montre pri diri a', label_en:'Type the code that shows the price of rice'},
+      quiz:[
+        {q:'Kisa kòd sa a ap montre?\n\npri = {"mango": 25, "zoranj": 10}\nprint(pri["zoranj"])', q_en:'What will this code show?\n\nprices = {"mango": 25, "orange": 10}\nprint(prices["orange"])', opts:['25','zoranj','35','10'], opts_en:['25','orange','35','10'], correct:3, exp:'Valè kle "zoranj" la se 10.', exp_en:'The value for the key "orange" is 10.'},
+        {q:'Nan {"diri": 250}, kisa "diri" ye?', q_en:'In {"rice": 250}, what is "rice"?', opts:['Valè a','Kle a','Yon lis','Yon fonksyon'], opts_en:['The value','The key','A list','A function'], correct:1, exp:'"diri" se kle a, 250 se valè a.', exp_en:'"rice" is the key, 250 is the value.'},
+        {q:'Kisa kòd sa a ap montre?\n\nkm = {"Roz": 5, "Jo": 8}\nkm["Roz"] = 6\nprint(km["Roz"] + km["Jo"])', q_en:'What will this code show?\n\nkm = {"Roz": 5, "Jo": 8}\nkm["Roz"] = 6\nprint(km["Roz"] + km["Jo"])', opts:['13','6','14','11'], correct:2, exp:'Roz vin 6, epi 6 + 8 = 14.', exp_en:'Roz becomes 6, and 6 + 8 = 14.'}
+      ]
+    },
+    { from:'2026-11-29',
+      title:'Pi gwo, pi piti, nan lòd: max, min, sorted', title_en:'Biggest, smallest, in order: max, min, sorted',
+      sections:[
+        {h:'Twa zouti pou lis', h_en:'Three tools for lists', body:`
+          <code class="block">km = [5, 8, 3, 6]
+print(max(km))
+print(min(km))
+print(sorted(km))</code>
+          <p>Kòd sa a ap montre:</p>
+          <code class="block">8
+3
+[3, 5, 6, 8]</code>
+          ${sheet(['Kòd','Sa li fè'],[['<code>max(km)</code>','Pi gwo nimewo a'],['<code>min(km)</code>','Pi piti nimewo a'],['<code>sorted(km)</code>','Lis la nan lòd, soti nan pi piti rive nan pi gwo']])}
+        `, body_en:`
+          <code class="block">km = [5, 8, 3, 6]
+print(max(km))
+print(min(km))
+print(sorted(km))</code>
+          <p>This code will show:</p>
+          <code class="block">8
+3
+[3, 5, 6, 8]</code>
+          ${sheet(['Code','What it does'],[['<code>max(km)</code>','The biggest number'],['<code>min(km)</code>','The smallest number'],['<code>sorted(km)</code>','The list in order, from smallest to biggest']])}
+        `},
+        {h:'Lòd pou yon klasman', h_en:'Order for a ranking', body:`
+          <code class="block">nòt = [12, 18, 9, 15]
+print(sorted(nòt, reverse=True))
+print(max(nòt) - min(nòt))</code>
+          <p>Kòd sa a ap montre:</p>
+          <code class="block">[18, 15, 12, 9]
+9</code>
+          <div class="tip">💡 <code>reverse=True</code> mete lis la soti nan pi gwo rive nan pi piti, tankou yon klasman. <code>sorted()</code> pa chanje lis orijinal la: li ba w yon nouvo lis.</div>
+        `, body_en:`
+          <code class="block">grades = [12, 18, 9, 15]
+print(sorted(grades, reverse=True))
+print(max(grades) - min(grades))</code>
+          <p>This code will show:</p>
+          <code class="block">[18, 15, 12, 9]
+9</code>
+          <div class="tip">💡 <code>reverse=True</code> puts the list from biggest to smallest, like a ranking. <code>sorted()</code> doesn't change the original list: it gives you a new list.</div>
+        `}
+      ],
+      activity:{type:'typing', target:'print(max(km))', target_en:'print(max(km))', label:'Tape kòd ki montre pi gwo nimewo a', label_en:'Type the code that shows the biggest number'},
+      quiz:[
+        {q:'Kisa kòd sa a ap montre?\n\nprint(max([4, 11, 7]))', q_en:'What will this code show?\n\nprint(max([4, 11, 7]))', opts:['4','7','11','22'], correct:2, exp:'11 se pi gwo nimewo a.', exp_en:'11 is the biggest number.'},
+        {q:'Kisa kòd sa a ap montre?\n\nprint(sorted([3, 1, 2]))', q_en:'What will this code show?\n\nprint(sorted([3, 1, 2]))', opts:['[3, 1, 2]','[1, 2, 3]','[3, 2, 1]','6'], correct:1, exp:'sorted() mete yo soti nan pi piti rive nan pi gwo.', exp_en:'sorted() puts them from smallest to biggest.'},
+        {q:'Kisa kòd sa a ap montre?\n\nkm = [5, 8, 3]\nprint(max(km) - min(km))', q_en:'What will this code show?\n\nkm = [5, 8, 3]\nprint(max(km) - min(km))', opts:['5','8','3','16'], correct:0, exp:'8 − 3 = 5.', exp_en:'8 − 3 = 5.'}
+      ]
+    },
+    { from:'2026-11-29',
+      title:'Tèks oswa nimewo? int() ak str()', title_en:'Text or number? int() and str()',
+      sections:[
+        {h:'"5" pa menm ak 5', h_en:'"5" is not the same as 5', body:`
+          <code class="block">print("5" + "5")
+print(5 + 5)
+print(int("5") + 5)</code>
+          <p>Kòd sa a ap montre:</p>
+          <code class="block">55
+10
+10</code>
+          ${sheet(['Kòd','Sa li fè'],[['<code>"5" + "5"</code>','De tèks: Python kole yo ➜ 55'],['<code>5 + 5</code>','De nimewo: Python adisyone yo ➜ 10'],['<code>int("5")</code>','Chanje tèks "5" an nimewo 5']])}
+        `, body_en:`
+          <code class="block">print("5" + "5")
+print(5 + 5)
+print(int("5") + 5)</code>
+          <p>This code will show:</p>
+          <code class="block">55
+10
+10</code>
+          ${sheet(['Code','What it does'],[['<code>"5" + "5"</code>','Two pieces of text: Python joins them ➜ 55'],['<code>5 + 5</code>','Two numbers: Python adds them ➜ 10'],['<code>int("5")</code>','Turns the text "5" into the number 5']])}
+        `},
+        {h:'Mete yon nimewo nan yon fraz', h_en:'Putting a number in a sentence', body:`
+          <code class="block">km = 8
+print("Mwen kouri " + str(km) + " km")</code>
+          <p>Kòd sa a ap montre: <code>Mwen kouri 8 km</code></p>
+          <div class="tip">💡 San <code>str()</code>, Python ap montre <strong>Error</strong>: li pa ka kole yon tèks ak yon nimewo.</div>
+        `, body_en:`
+          <code class="block">km = 8
+print("I ran " + str(km) + " km")</code>
+          <p>This code will show: <code>I ran 8 km</code></p>
+          <div class="tip">💡 Without <code>str()</code>, Python shows an <strong>Error</strong>: it can't join text and a number.</div>
+        `}
+      ],
+      activity:{type:'typing', target:'print(int("5") + 5)', target_en:'print(int("5") + 5)', label:'Tape kòd ki chanje "5" an nimewo epi adisyone 5', label_en:'Type the code that turns "5" into a number and adds 5'},
+      quiz:[
+        {q:'Kisa kòd sa a ap montre?\n\nprint("3" + "4")', q_en:'What will this code show?\n\nprint("3" + "4")', opts:['7','3 4','Error','34'], correct:3, exp:'"3" ak "4" se tèks, kidonk Python kole yo: 34.', exp_en:'"3" and "4" are text, so Python joins them: 34.'},
+        {q:'Kisa kòd sa a ap montre?\n\nprint(int("3") + 4)', q_en:'What will this code show?\n\nprint(int("3") + 4)', opts:['34','7','Error','3'], correct:1, exp:'int("3") vin nimewo 3, epi 3 + 4 = 7.', exp_en:'int("3") becomes the number 3, and 3 + 4 = 7.'},
+        {q:'Kisa kòd sa a ap montre?\n\nlaj = 12\nprint("Mwen gen " + laj + " an")', q_en:'What will this code show?\n\nage = 12\nprint("I am " + age + " years old")', opts:['Mwen gen 12 an','Error','Mwen gen laj an','12'], opts_en:['I am 12 years old','Error','I am age years old','12'], correct:1, exp:'laj se yon nimewo. Fòk ou ekri str(laj) pou kole l ak tèks la.', exp_en:'age is a number. You must write str(age) to join it to the text.'}
+      ]
+    },
+    { from:'2026-11-29',
+      title:'Ti pwojè: kalkilatris biznis', title_en:'Mini project: a business calculator',
+      sections:[
+        {h:'Kont yon timoun ki vann ji', h_en:'Records of a kid who sells juice', body:`
+          <p>Nou mete leson Lajan ak Biznis ak Python ansanm:</p>
+          <code class="block">vant = [150, 200, 100]
+depans = 110
+total = sum(vant)
+benefis = total - depans
+print("Total:", total)
+print("Benefis:", benefis)
+if benefis > 0:
+    print("Bravo, ou fè benefis!")
+else:
+    print("Ou fè pèt, chanje yon bagay.")</code>
+          <p>Kòd sa a ap montre:</p>
+          <code class="block">Total: 450
+Benefis: 340
+Bravo, ou fè benefis!</code>
+          <div class="tip">💡 <code>sum()</code> adisyone tout nimewo ki nan yon lis.</div>
+        `, body_en:`
+          <p>Let's put the Money & Business lessons and Python together:</p>
+          <code class="block">sales = [150, 200, 100]
+costs = 110
+total = sum(sales)
+profit = total - costs
+print("Total:", total)
+print("Profit:", profit)
+if profit > 0:
+    print("Well done, you made a profit!")
+else:
+    print("You made a loss, change something.")</code>
+          <p>This code will show:</p>
+          <code class="block">Total: 450
+Profit: 340
+Well done, you made a profit!</code>
+          <div class="tip">💡 <code>sum()</code> adds up all the numbers in a list.</div>
+        `},
+        {h:'Yon fonksyon pou benefis', h_en:'A function for profit', body:`
+          <code class="block">def benefis(vann, depans):
+    return vann - depans
+
+print(benefis(750, 500))
+print(benefis(450, 500))</code>
+          <p>Kòd sa a ap montre:</p>
+          <code class="block">250
+-50</code>
+          <p>Yon nimewo negatif (<code>-50</code>) vle di ou fè <strong>pèt</strong>, tankou nan leson ji a.</p>
+        `, body_en:`
+          <code class="block">def profit(sold, costs):
+    return sold - costs
+
+print(profit(750, 500))
+print(profit(450, 500))</code>
+          <p>This code will show:</p>
+          <code class="block">250
+-50</code>
+          <p>A negative number (<code>-50</code>) means you made a <strong>loss</strong>, like in the juice lesson.</p>
+        `}
+      ],
+      activity:{type:'order', lines:true, words:['def benefis(vann, depans):','    return vann - depans','print(benefis(750, 500))'], words_en:['def profit(sold, costs):','    return sold - costs','print(profit(750, 500))'], label:'Mete liy kòd yo nan lòd pou kalkile benefis la', label_en:'Put the lines of code in order to work out the profit'},
+      quiz:[
+        {q:'Kisa kòd sa a ap montre?\n\nvant = [100, 50, 150]\nprint(sum(vant))', q_en:'What will this code show?\n\nsales = [100, 50, 150]\nprint(sum(sales))', opts:['300','250','150','100, 50, 150'], correct:0, exp:'100 + 50 + 150 = 300.', exp_en:'100 + 50 + 150 = 300.'},
+        {q:'Kisa kòd sa a ap montre?\n\ndef benefis(vann, depans):\n&nbsp;&nbsp;&nbsp;&nbsp;return vann - depans\n\nprint(benefis(400, 300))', q_en:'What will this code show?\n\ndef profit(sold, costs):\n&nbsp;&nbsp;&nbsp;&nbsp;return sold - costs\n\nprint(profit(400, 300))', opts:['700','100','-100','400'], correct:1, exp:'400 − 300 = 100.', exp_en:'400 − 300 = 100.'},
+        {q:'benefis(300, 350) bay -50. Kisa sa vle di pou biznis la?', q_en:'profit(300, 350) gives -50. What does that mean for the business?', opts:['Ou fè 50 goud benefis','Ou pa vann anyen','Ou pèdi 50 goud','Ou gen 350 goud'], opts_en:['You made 50 gourdes profit',"You didn't sell anything",'You lost 50 gourdes','You have 350 gourdes'], correct:2, exp:'Yon nimewo negatif vle di pèt: ou depanse 50 goud plis pase sa ou vann.', exp_en:'A negative number means a loss: you spent 50 gourdes more than you sold.'}
+      ]
+    }
+  );
+})();
+
 TRACKS.plis = {
   key:'plis', label:'Konpitè Plis ⭐', label_en:'Computers Plus ⭐', emoji:'🖥️', color:'var(--gold)',
   lessons: PLIS_ALL.filter(l => l.from <= weekKeyOf(new Date()))   // only the batches that are open
@@ -3071,29 +3504,29 @@ const UI = {
   pinTrainerBad:{ht:'Kòd fòmatè a pa bon.', en:'Wrong trainer code.'},
   pinResetOk:{ht:'Kòd la efase. Chwazi yon nouvo kòd 4 chif.', en:'Code erased. Choose a new 4-number code.'},
   pinOldProfile:{ht:'Pwofil ou soti nan ansyen vèsyon an. Chwazi yon imaj epi yon kòd sekrè pou pwoteje pwen ou.', en:'Your profile is from the old version. Pick a picture and a secret code to protect your points.'},
-  statWeekPts:{ht:'pwen semèn sa a', en:'points this week'},
+  statWeekPts:{ht:'pwen 2 semèn sa yo', en:'points these 2 weeks'},
   statDays:{ht:'jou semèn sa a', en:'days this week'},
   statStreak:{ht:'semèn youn dèyè lòt', en:'weeks in a row'},
   statSaver:{ht:'🛟 1 sovtaj disponib mwa sa a', en:'🛟 1 streak saver left this month'},
   statSaverUsed:{ht:'🛟 sovtaj mwa sa a itilize', en:"🛟 this month's saver is used"},
   statGoal:{ht:'Objektif: {n} jou chak semèn', en:'Goal: {n} days each week'},
-  boardBtn:{ht:'🏆 Klasman Semèn nan', en:"🏆 This Week's Ranking"},
-  boardTitle:{ht:'🏆 Klasman Semèn nan', en:"🏆 This Week's Ranking"},
-  boardSub:{ht:'Klasman an rekòmanse chak dimanch. Tout moun ka genyen!', en:'The ranking starts over every Sunday. Anyone can win!'},
+  boardBtn:{ht:'🏆 Klasman', en:'🏆 Ranking'},
+  boardTitle:{ht:'🏆 Klasman 2 Semèn nan', en:'🏆 2-Week Ranking'},
+  boardSub:{ht:'Klasman sa a kouri sou 2 semèn: {a} rive {b}. Nou chwazi gayan yo dimanch {c} a midi. Tout moun ka genyen!', en:'This ranking runs for 2 weeks: {a} to {b}. Winners are picked on Sunday, {c}, at noon. Anyone can win!'},
   boardTop:{ht:'Pi plis pwen', en:'Most points'},
   boardImproved:{ht:'📈 Pi gwo pwogrè', en:'📈 Most improved'},
   boardSteady:{ht:'🌱 Elèv Serye', en:'🌱 Steady Learner'},
-  boardSteadyNote:{ht:'Moun ki travay pi plis jou semèn sa a. 🌱 bò kote yon non = {n} jou travay oswa plis semèn sa a.', en:'Who studied on the most days this week. 🌱 next to a name = {n} days of work or more this week.'},
+  boardSteadyNote:{ht:'Moun ki travay pi plis jou nan 2 semèn sa yo. 🌱 bò kote yon non = {n} jou travay oswa plis nan 2 semèn sa yo.', en:'Who studied on the most days in these 2 weeks. 🌱 next to a name = {n} days of work or more in these 2 weeks.'},
   boardDays:{ht:'{n} jou', en:'{n} days'},
-  boardImprovedNote:{ht:'Moun ki fè pi plis pwen semèn sa a pase mwayèn 3 semèn anvan yo.', en:'The person who beat their average of the 3 weeks before by the most.'},
-  boardLastWinner:{ht:'👑 Chanpyon semèn pase a', en:"👑 Last week's champion"},
+  boardImprovedNote:{ht:'Moun ki fè pi plis pwen pase mwayèn li anvan.', en:'The person who beat their usual average by the most.'},
+  boardLastWinner:{ht:'👑 Chanpyon klasman pase a', en:"👑 Last ranking's champion"},
   boardClub:{ht:'🤝 Objektif klib la mwa sa a', en:"🤝 The club's goal this month"},
   boardClubText:{ht:'{n} leson fini ansanm sou {g}', en:'{n} lessons finished together out of {g}'},
   boardPhone:{ht:'📱 Sou telefòn sa a', en:'📱 On this phone'},
   boardOffline:{ht:'Pa gen entènèt kounye a — n ap montre sa ki sou telefòn sa a. Klasman tout klib la ap parèt lè gen entènèt.', en:"No internet right now — showing what's on this phone. The whole club's ranking appears when there is internet."},
   boardUpdated:{ht:'Mizajou: {t}', en:'Updated: {t}'},
-  boardEmpty:{ht:'Pèsonn poko fè pwen semèn sa a. Ou ka premye a! 💪', en:'Nobody has points yet this week. You can be first! 💪'},
-  boardRules:{ht:'<strong>Kijan pou fè pwen:</strong> chak nouvo leson = 10 pwen + jiska 6 pwen pou quiz la (selon bon repons ou yo). Yon leson bay pwen yon sèl fwa: premye fwa ou fè l. Premye leson chak jou = 2 pwen bonis. Defi Jodi a = 1 pwen pou chak bon repons. ✍️ <em>Sa m aprann</em>: yon fwa chak semèn, ekri 5 fraz (omwen 60 mo) sou sa ou aprann = 10 pwen pou chak fraz nou aksepte (jiska 50).<br><strong>Chak semèn kòmanse dimanch epi fini samdi.</strong> 10 leson ki bay pwen konte chak semèn. Ou fini tout leson yo? Ou debloke leson <em>Plis</em>: nouvo leson Konpitè, Angle ak Python chak semèn.<br><strong>Chak dimanch nou felisite:</strong> 🏆 pi plis pwen, 📈 pi gwo pwogrè, 🎟️ yon tiraj nan 10 premye yo, 🌱 Elèv Serye (ki travay pi plis jou nan semèn nan).<br><strong>Jwe san triche:</strong> pran tan w li chak leson byen epi eseye konprann kesyon yo. Yon leson ki fèt twò vit pa bay pwen. Ekri ak pwòp mo pa w: fraz ki kopye pa konte.', en:'<strong>How to earn points:</strong> each new lesson = 10 points + up to 6 points for the quiz (depending on your right answers). A lesson gives points only once: the first time you do it. The first lesson each day = 2 bonus points. Today\'s Challenge = 1 point per right answer. ✍️ <em>What I learned</em>: once a week, write 5 sentences (at least 60 words) about what you learned = 10 points for each sentence we accept (up to 50).<br><strong>Each week starts on Sunday and ends on Saturday.</strong> 10 lessons with points count each week. Finished every lesson? You unlock the <em>Plus</em> lessons: new Computer, English and Python lessons every week.<br><strong>Every Sunday we recognize:</strong> 🏆 most points, 📈 most improved, 🎟️ a draw among the top 10, 🌱 Steady Learner (who studied on the most days that week).<br><strong>Fair play:</strong> take your time to really read each lesson and understand the questions. A lesson done too fast gives no points. Write in your own words: copied sentences don\'t count.'},
+  boardEmpty:{ht:'Pèsonn poko fè pwen nan 2 semèn sa yo. Ou ka premye a! 💪', en:'Nobody has points yet in these 2 weeks. You can be first! 💪'},
+  boardRules:{ht:'<strong>Kijan pou fè pwen:</strong> chak nouvo leson = 10 pwen + jiska 6 pwen pou quiz la (selon bon repons ou yo). Yon leson bay pwen sa yo yon sèl fwa: premye fwa ou fè l. 🔁 <em>Revizyon</em>: refè yon leson ou deja fè = 1 pwen, yon fwa pou chak leson chak 2 semèn. Premye leson chak jou = 2 pwen bonis. Defi Jodi a = 1 pwen pou chak bon repons. ✍️ <em>Ekri</em>: chak semèn, ekri 5 fraz (omwen 60 mo) = 10 pwen pou chak fraz nou aksepte (jiska 50 chak semèn).<br><strong>Klasman an kouri sou 2 semèn</strong> (soti dimanch rive samdi 2 semèn apre). 20 nouvo leson ki bay pwen konte chak 2 semèn; leson <em>Lajan ak Biznis</em> yo bay pwen anplis. Ou fini tout leson yo? Ou debloke leson <em>Plis</em> ak <em>Lajan ak Biznis</em>.<br><strong>Chak 2 semèn, dimanch a midi, nou felisite:</strong> 🏆 pi plis pwen, 📈 pi gwo pwogrè, 🎟️ yon tiraj nan 10 premye yo, 🌱 Elèv Serye (ki travay pi plis jou).<br><strong>Jwe san triche:</strong> pran tan w li chak leson byen epi eseye konprann kesyon yo. Yon leson ki fèt twò vit pa bay pwen. Ekri ak pwòp mo pa w: fraz ki kopye pa konte.', en:'<strong>How to earn points:</strong> each new lesson = 10 points + up to 6 points for the quiz (depending on your right answers). A lesson gives these points only once: the first time you do it. 🔁 <em>Review</em>: redoing a lesson you already did = 1 point, once per lesson every 2 weeks. The first lesson each day = 2 bonus points. Today\'s Challenge = 1 point per right answer. ✍️ <em>Writing</em>: every week, write 5 sentences (at least 60 words) = 10 points for each sentence we accept (up to 50 each week).<br><strong>The ranking runs for 2 weeks</strong> (from a Sunday to the Saturday two weeks later). 20 new lessons with points count every 2 weeks; <em>Money &amp; Business</em> lessons give points on top. Finished every lesson? You unlock the <em>Plus</em> and <em>Money &amp; Business</em> lessons.<br><strong>Every 2 weeks, on Sunday at noon, we recognize:</strong> 🏆 most points, 📈 most improved, 🎟️ a draw among the top 10, 🌱 Steady Learner (who studied on the most days).<br><strong>Fair play:</strong> take your time to really read each lesson and understand the questions. A lesson done too fast gives no points. Write in your own words: copied sentences don\'t count.'},
   boardYou:{ht:'(ou)', en:'(you)'},
   ptsEarned:{ht:'+{n} pwen! ⭐', en:'+{n} points! ⭐'},
   sayTitle:{ht:'Koute', en:'Listen'},
@@ -3185,8 +3618,8 @@ const UI = {
   plisAllDone:{ht:'Tout fini — nouvo leson dimanch', en:'All done — new lessons on Sunday'},
   plisDoneMsg:{ht:'Ou fini tout leson Plis semèn sa a! Nouvo leson ap rive dimanch.', en:"You finished all of this week's Plus lessons! New lessons arrive on Sunday."},
   plisLockTitle:{ht:'Leson Plis ⭐', en:'Plus Lessons ⭐'},
-  lajanLocked:{ht:'Nouvo kou! Fini tout leson nan 3 kou yo pou debloke l. Leson sa yo bay pwen anplis 10 leson semèn nan.', en:'New course! Finish every lesson in the 3 courses to unlock it. These lessons give points on top of the 10 lessons a week.'},
-  repeatNoPts:{ht:'👍 Bon revizyon! Ou te deja fè leson sa a, kidonk li pa bay pwen ankò. Chak leson bay pwen yon sèl fwa.', en:'👍 Good review! You already did this lesson, so it gives no more points. Each lesson gives points only once.'},
+  lajanLocked:{ht:'Nouvo kou! Fini tout leson nan 3 kou yo pou debloke l. Leson sa yo bay pwen anplis limit 20 leson an.', en:'New course! Finish every lesson in the 3 courses to unlock it. These lessons give points on top of the 20-lesson limit.'},
+  repeatNoPts:{ht:'👍 Bon revizyon! Ou deja jwenn pwen revizyon pou leson sa a nan 2 semèn sa yo. Chwazi yon lòt leson pou plis pwen.', en:'👍 Good review! You already got the review point for this lesson in these 2 weeks. Pick another lesson for more points.'},
   writeCardText:{ht:'✍️ Sa m aprann semèn sa a: ekri 5 fraz sou sa ou aprann, epi genyen jiska 50 pwen!', en:'✍️ What I learned this week: write 5 sentences about what you learned and earn up to 50 points!'},
   writeBtn:{ht:'✍️ Ekri', en:'✍️ Write'},
   writeTitle:{ht:'✍️ Sa m aprann semèn sa a', en:'✍️ What I learned this week'},
@@ -3197,14 +3630,15 @@ const UI = {
   writeShort:{ht:'Ou poko gen 60 mo. Ekri yon ti kras plis sou sa ou aprann.', en:'You don\'t have 60 words yet. Write a little more about what you learned.'},
   writeEmptyBox:{ht:'Ekri yon fraz nan chak bwat (omwen 3 mo).', en:'Write a sentence in each box (at least 3 words).'},
   writeSending:{ht:'N ap voye l… ⏳', en:'Sending… ⏳'},
-  writeSent:{ht:'✅ Nou resevwa tèks ou! N ap li l anvan dimanch midi. Pwen yo ap parèt apre.', en:'✅ We got your writing! We will read it before Sunday noon. The points will show after that.'},
+  writeSent:{ht:'✅ Nou resevwa tèks ou! N ap li l anvan nou chwazi gayan yo. Pwen yo ap parèt apre.', en:'✅ We got your writing! We will read it before the winners are picked. The points will show after that.'},
   writeQueued:{ht:'✅ Tèks ou sove sou telefòn nan. L ap pati poukont li lè gen entènèt.', en:'✅ Your writing is saved on the phone. It will go by itself when there is internet.'},
-  writeDone:{ht:'✅ Ou deja voye tèks ou semèn sa a. N ap li l anvan dimanch midi.', en:'✅ You already sent your writing this week. We will read it before Sunday noon.'},
+  writeDone:{ht:'✅ Ou deja voye tèks ou semèn sa a. N ap li l anvan nou chwazi gayan yo. Dimanch, ou ka ekri yon lòt!', en:'✅ You already sent your writing this week. We will read it before the winners are picked. On Sunday, you can write another one!'},
   writePts:{ht:'⭐ Nou aksepte {n} fraz: +{p} pwen!', en:'⭐ We accepted {n} sentences: +{p} points!'},
   writeNeedLesson:{ht:'Fè omwen yon leson byen semèn sa a anvan ou ekri. Apre sa, tounen isit la!', en:'Do at least one lesson properly this week before you write. Then come back here!'},
   writeSoon:{ht:'✍️ Sa m aprann ap kòmanse dimanch 15 novanm.', en:'✍️ "What I learned" starts on Sunday, November 15.'},
   writeNoUser:{ht:'Chwazi pwofil ou anvan.', en:'Pick your profile first.'},
-  capWeekMsg:{ht:'🎯 Bravo! Ou deja fè {n} leson ki bay pwen semèn sa a, se maksimòm lan. Ou ka kontinye aprann; leson sa a ap ka ba w pwen ankò apati dimanch.', en:"🎯 Well done! You already did {n} lessons with points this week, that's the maximum. You can keep learning; this lesson can give you points again from Sunday."},
+  capWeekMsg:{ht:'🎯 Bravo! Ou deja fè {n} leson ki bay pwen nan 2 semèn sa yo, se maksimòm lan. Ou ka kontinye aprann; leson sa a ap ka ba w pwen apati dimanch {d}.', en:"🎯 Well done! You already did {n} lessons with points in these 2 weeks, that's the maximum. You can keep learning; this lesson can give you points from Sunday, {d}."},
+  redoPtsMsg:{ht:'🔁 Bon revizyon! +1 pwen. Yon leson ou deja fè bay 1 pwen, yon fwa chak 2 semèn.', en:'🔁 Good review! +1 point. A lesson you already did gives 1 point, once every 2 weeks.'},
   sayHint:{ht:'🔊 Peze ti bouton 🔊 ki bò kote mo Angle yo pou tande kijan pou di yo, epi repete yo byen fò!', en:'🔊 Tap the little 🔊 button next to the English words to hear how to say them, then repeat them out loud!'},
   noSpeechHint:{ht:'🔇 Telefòn sa a pa ka li mo Angle yo kounye a. Eseye ouvri app la nan Google Chrome, epi tcheke si son telefòn nan limen.', en:"🔇 This phone can't read the English words aloud right now. Try opening the app in Google Chrome, and check that the phone's sound is on."},
   askCardText:{ht:'Ou gen yon pwoblèm ak app la, oswa yon kesyon sou pwen yo? Mande isit la, n ap reponn ou pita nan gwoup WhatsApp la.', en:"Having a problem with the app, or a question about points? Ask here and we'll get back to you later in the WhatsApp group."},
@@ -3302,7 +3736,7 @@ function applyStaticText(){
   document.getElementById('back-btn-board').textContent = t('backBtn');
   document.getElementById('board-btn').textContent = t('boardBtn');
   document.getElementById('board-title').textContent = t('boardTitle');
-  document.getElementById('board-sub').textContent = t('boardSub');
+  document.getElementById('board-sub').textContent = boardSubText();
   document.getElementById('trainer-summary').textContent = t('trainerSummary');
   const trainerListEl = document.getElementById('trainer-list');
   trainerListEl.innerHTML = UI.trainerList[lang].map(item=>'<li>'+item+'</li>').join('');
@@ -3417,7 +3851,7 @@ function saveCurrentUserProgress(){
    Nothing is lost offline: the queue waits until it can send.
 --------------------------------------------------------- */
 const BACKEND_URL = 'https://script.google.com/macros/s/AKfycbw3BJ1LlMHffmgt34SRndJiw3xx-kbeL1cCUGt8vPrGjOM1yzENQgZNPYS_9PUrIq8POw/exec';
-const APP_VERSION = '3.4.1';
+const APP_VERSION = '3.5';
 const QUEUE_KEY = 'aprann-ak-nou-queue-v1';
 const DEVICE_KEY = 'aprann-ak-nou-device-v1';
 function backendOn(){ return /^https:\/\/script\.google\.com\//.test(BACKEND_URL); }
@@ -3754,12 +4188,13 @@ function applyServer(key, r){
     if(r.baseDays && r.baseDays[td] !== undefined) d.baseDays[td] = Math.max(d.baseDays[td]||0, +r.baseDays[td]||0);
   }
   if(r.week && r.week.week){   // v3.2: this week's records (10-lesson limit, "pays again" weeks)
-    d.wk = {week: r.week.week, counted: (r.week.counted||[]).slice(), paid: {}};
+    d.wk = {week: r.week.week, counted: (r.week.counted||[]).slice(), paid: {}, redo: (r.week.redo||[]).slice()};
     Object.keys(r.week.paid||{}).forEach(k=>{ d.wk.paid[k] = {b: r.week.paid[k][0] ? 1 : 0, q: +r.week.paid[k][1] || 0}; });
   }
   // v3.2: lessons finished on this phone that the sheet has not received yet stay paid, so the phone never pays them twice
   syncQueue.forEach(e=>{
     if(e.student!==key || (e.event!=='lesson_done' && e.event!=='lesson_repeat') || !e.track || !e.lesson) return;
+    if(e.redo){ const k = e.track + '#' + e.lesson; if(d.wk && e.week === d.wk.week){ d.wk.redo = d.wk.redo || []; if(!d.wk.redo.includes(k)) d.wk.redo.push(k); } return; }   // v3.5
     if(!((e.lp !== undefined) ? +e.lp > 0 : +e.pts > 2)) return;
     const k = e.track + '#' + e.lesson, q2 = 2*(+e.score||0);
     d.paid = d.paid || {}; const pr = d.paid[k] = d.paid[k] || {b:0, q:0}; pr.b = 1; pr.q = Math.max(pr.q, q2);
@@ -3933,7 +4368,24 @@ function updateUserBadge(){
 function ymd(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
 // v3.3: weeks run Sunday→Saturday from Sun Nov 15 (before: Monday→Sunday). Same rule as Code.gs.
 function weekKeyOf(d){ const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); const wd = ymd(x) >= '2026-11-15' ? x.getDay() : (x.getDay()+6)%7; x.setDate(x.getDate()-wd); return ymd(x); }
-function thisWeek(){ return weekKeyOf(new Date()); }
+// v3.5 (same as Code.gs): from Sun Nov 22, points, the ranking and the prizes run over 2 weeks.
+// thisWeek() = the ranking PERIOD (2 weeks from PERIOD_FROM); calWeek() = the Sunday-to-Saturday week (writing, day dots, streak).
+const PERIOD_FROM = '2026-11-22', PERIOD_DAYS = 14, PERIOD_LESSONS = 20, REDO_PTS = 1;
+function addDaysYmd(k, n){ const [y,m,dd] = k.split('-').map(Number); return ymd(new Date(y, m-1, dd+n)); }
+function dateOfYmd(k){ const [y,m,dd] = k.split('-').map(Number); return new Date(y, m-1, dd); }
+function periodKeyOf(d){
+  const wk = weekKeyOf(d); if(wk < PERIOD_FROM) return wk;
+  const n = Math.floor(Math.round((dateOfYmd(ymd(d)) - dateOfYmd(PERIOD_FROM)) / 86400000) / PERIOD_DAYS);
+  return addDaysYmd(PERIOD_FROM, n * PERIOD_DAYS);
+}
+function thisWeek(){ return periodKeyOf(new Date()); }
+function calWeek(){ return weekKeyOf(new Date()); }
+function periodLast(pk){ return addDaysYmd(pk, pk >= PERIOD_FROM ? PERIOD_DAYS - 1 : 6); }
+function lessonsCapNow(){ return thisWeek() >= PERIOD_FROM ? PERIOD_LESSONS : WEEK_LESSONS; }
+const MONTHS = {ht:['janvye','fevriye','mas','avril','me','jen','jiyè','out','septanm','oktòb','novanm','desanm'], en:['January','February','March','April','May','June','July','August','September','October','November','December']};
+function fmtDay(k){ const [y,m,dd] = k.split('-').map(Number); return lang==='en' ? MONTHS.en[m-1]+' '+dd : dd+' '+MONTHS.ht[m-1]; }
+function allActiveDays(d){ const s = new Set(); Object.values(d.weeks||{}).forEach(w=>(w.days||[]).forEach(x=>s.add(x))); return Array.from(s).sort(); }
+function boardSubText(){ const pk = thisWeek(), last = periodLast(pk); return t('boardSub').replace('{a}', fmtDay(pk)).replace('{b}', fmtDay(last)).replace('{c}', fmtDay(addDaysYmd(last, 1))); }
 function prevWeekKey(wk, n){ const [y,m,dd] = wk.split('-').map(Number); const x = new Date(y, m-1, dd); x.setDate(x.getDate()-7*(n||1)); return ymd(x); }
 function userData(){ return allUsersData[state.currentUser] || {}; }
 function weekInfo(d, wk){
@@ -3951,23 +4403,25 @@ function awardPoints(lessonPts){
 }
 function weeklyStreak(d){
   // consecutive weeks with >= DAYS_GOAL active days; one "saver" per calendar month covers a missed week
-  const weeks = d.weeks || {};
-  const cur = thisWeek();
+  // v3.5: days are grouped by calendar week (the points are kept per 2-week period)
+  const byWk = {}; allActiveDays(d).forEach(k=>{ const w = weekKeyOf(dateOfYmd(k)); byWk[w] = (byWk[w]||0) + 1; });
+  const prevCal = wk => weekKeyOf(dateOfYmd(addDaysYmd(wk, -1)));
+  const cur = calWeek();
   let streak = 0, wk = cur;
   const usedSaverMonths = new Set();
   // the current week counts only once it reaches the goal (it can't break the streak before it ends)
-  if((weeks[cur]?.days?.length||0) >= DAYS_GOAL) streak++;
-  wk = prevWeekKey(cur);
+  if((byWk[cur]||0) >= DAYS_GOAL) streak++;
+  wk = prevCal(cur);
   for(let i=0;i<104;i++){
-    const n = weeks[wk]?.days?.length || 0;
+    const n = byWk[wk] || 0;
     if(n >= DAYS_GOAL){ streak++; }
     else {
       const month = wk.slice(0,7);
-      const hadActivityBefore = Object.keys(weeks).some(k=>k < wk && (weeks[k].days||[]).length);
+      const hadActivityBefore = Object.keys(byWk).some(k=>k < wk);
       if(!usedSaverMonths.has(month) && hadActivityBefore && streak>0){ usedSaverMonths.add(month); }
       else break;
     }
-    wk = prevWeekKey(wk);
+    wk = prevCal(wk);
   }
   const saverUsedThisMonth = usedSaverMonths.has(cur.slice(0,7));
   return {streak, saverUsedThisMonth};
@@ -3979,15 +4433,17 @@ function renderStats(){
   card.style.display='flex';
   const d = userData(); const w = (d.weeks||{})[thisWeek()] || {pts:0, days:[]};
   const {streak, saverUsedThisMonth} = weeklyStreak(d);
-  const labels = lang==='en' ? ['M','T','W','T','F','S','S'] : ['L','M','M','J','V','S','D'];
-  const [y,m,dd] = thisWeek().split('-').map(Number);
+  const sun = calWeek() >= '2026-11-15';   // weeks start on Sunday since Nov 15
+  const labels = lang==='en' ? (sun ? ['S','M','T','W','T','F','S'] : ['M','T','W','T','F','S','S']) : (sun ? ['D','L','M','M','J','V','S'] : ['L','M','M','J','V','S','D']);
+  const [y,m,dd] = calWeek().split('-').map(Number);
   const today = ymd(new Date());
+  const act = new Set(allActiveDays(d)); let nDays = 0;
   let dots = '';
-  for(let i=0;i<7;i++){ const x = new Date(y,m-1,dd+i); const k = ymd(x);
-    dots += '<span class="'+(w.days.includes(k)?'on':'')+(k===today?' today':'')+'">'+labels[i]+'</span>'; }
+  for(let i=0;i<7;i++){ const x = new Date(y,m-1,dd+i); const k = ymd(x); if(act.has(k)) nDays++;
+    dots += '<span class="'+(act.has(k)?'on':'')+(k===today?' today':'')+'">'+labels[i]+'</span>'; }
   card.innerHTML =
     '<div class="stat"><div class="big">⭐ '+w.pts+'</div><div class="lbl">'+t('statWeekPts')+'</div></div>'+
-    '<div class="stat"><div class="big">'+w.days.length+'/7</div><div class="lbl">'+t('statDays')+' · '+t('statGoal').replace('{n}',DAYS_GOAL)+'</div><div class="day-dots">'+dots+'</div></div>'+
+    '<div class="stat"><div class="big">'+nDays+'/7</div><div class="lbl">'+t('statDays')+' · '+t('statGoal').replace('{n}',DAYS_GOAL)+'</div><div class="day-dots">'+dots+'</div></div>'+
     '<div class="stat"><div class="big">🔥 '+streak+'</div><div class="lbl">'+t('statStreak')+'</div><div class="lbl">'+(saverUsedThisMonth?t('statSaverUsed'):t('statSaver'))+'</div></div>';
   renderDailyCard(); renderLevelCard();
 }
@@ -4239,7 +4695,7 @@ const WRITE_PROMPTS = {
   }
 };
 function writePromptText(field, i){
-  const p = WRITE_PROMPTS[thisWeek()]; if(!p) return '';
+  const p = WRITE_PROMPTS[calWeek()]; if(!p) return '';
   const e = (field==='hints') ? (p.hints||[])[i] : p[field]; if(!e) return '';
   return e[lang] !== undefined ? e[lang] : e.ht;
 }
@@ -4256,10 +4712,10 @@ let writeBusy = false;
 function wordsIn(txt){ return String(txt||'').trim().split(/\s+/).filter(w=>/[A-Za-z0-9\u00C0-\u024F]/.test(w)).length; }
 function writeLocalSent(){ try{ return JSON.parse(localStorage.getItem(WRITE_KEY)||'{}'); }catch(e){ return {}; } }
 function writeState(){
-  const d = userData(), wk = thisWeek();
+  const d = userData(), wk = calWeek();   // v3.5: the writing stays weekly
   const sv = (d.writing && d.writing.week===wk) ? d.writing : null;
   const local = !!writeLocalSent()[state.currentUser+'|'+wk];
-  const les = ((d.weeks||{})[wk]||{}).les || 0;
+  const les = ((d.lesWk||{})[wk]) || ((d.weeks||{})[wk]||{}).les || 0;
   return {wk: wk, open: wk >= WRITE_FROM, sent: local || !!(sv && sv.sent), ticks: sv ? (+sv.ticks||0) : 0, eligible: les > 0 || !!(sv && sv.eligible)};
 }
 function renderWriteCard(){
@@ -4933,9 +5389,10 @@ const WEEK_CAP_FROM = '2026-11-15';
 // v3.3 (same as Code.gs): from this week, a lesson pays only the first time, 10 + up to QUIZ_PTS for the quiz
 const NEW_PAY_FROM = '2026-11-15';
 const QUIZ_PTS = 6;
-function weekState(d){   // this week's lessons that already gave points
+function weekState(d){   // this period's lessons that already gave points (v3.5: and the ones redone for 1 point)
   const wk = thisWeek();
-  if(!d.wk || d.wk.week !== wk) d.wk = {week: wk, counted: [], paid: {}};
+  if(!d.wk || d.wk.week !== wk) d.wk = {week: wk, counted: [], paid: {}, redo: []};
+  d.wk.redo = d.wk.redo || [];
   return d.wk;
 }
 function lessonKey(tk, idx){ return tk + '#' + (idx+1); }
@@ -4947,7 +5404,10 @@ function paidRec(d, key, wasDone){
 function baseToday(d){ return ((d.baseDays||{})[ymd(new Date())]) || 0; }
 function pointsLeft(tk, idx){
   const d = userData(); const rec = (d.paid||{})[lessonKey(tk, idx)]; if(!rec) return 0;
-  if(thisWeek() >= NEW_PAY_FROM) return rec.b ? 0 : 10 + QUIZ_PTS;   // v3.3: no more "better score pays the difference"
+  if(thisWeek() >= NEW_PAY_FROM){   // v3.3: no more "better score pays the difference"
+    if(!rec.b) return 10 + QUIZ_PTS;
+    return (REDO_PTS && thisWeek() >= PERIOD_FROM && !(weekState(d).redo||[]).includes(lessonKey(tk, idx))) ? REDO_PTS : 0;   // v3.5: a review = 1 point once per 2 weeks
+  }
   const n = ((TRACKS[tk].lessons[idx]||{}).quiz||[]).length;
   return (rec.b ? 0 : 10) + Math.max(0, 2*n - rec.q);
 }
@@ -4976,18 +5436,22 @@ function finishLesson(){
   const newPay = ws.week >= NEW_PAY_FROM;
   const wasPaid = !!grec.b;
   let earned = 0, capped = false, wcapped = false, lessonPts = 0;
-  if(!fast){ const wi = weekInfo(d, thisWeek()); wi.les = (wi.les||0) + 1; }   // a real lesson this week (for the weekly writing)
+  if(!fast){ const cw = calWeek(); d.lesWk = d.lesWk || {}; d.lesWk[cw] = (d.lesWk[cw]||0) + 1; }   // a real lesson this week (for the weekly writing)
+  let isRedo = false;
   if(!fast && newPay){
     // v3.3: pays only the first time: 10 + up to 6 for the quiz; 10 lessons with points a week
     if(!grec.b){
       const capFree = EXTRA_KEYS.includes(track.key);   // v3.4: money lessons pay on top of the 10 a week
-      if(!capFree && WEEK_LESSONS && !ws.counted.includes(key) && ws.counted.length >= WEEK_LESSONS){ wcapped = true; earned = awardPoints(0); }
+      if(!capFree && lessonsCapNow() && !ws.counted.includes(key) && ws.counted.length >= lessonsCapNow()){ wcapped = true; earned = awardPoints(0); }
       else {
         lessonPts = 10 + (quizLen ? Math.round(QUIZ_PTS * Math.min(correct, quizLen) / quizLen) : 0);
         grec.b = 1; grec.q = Math.max(grec.q, 2*correct);
         if(!capFree && !ws.counted.includes(key)) ws.counted.push(key);
         earned = awardPoints(lessonPts);
       }
+    } else if(REDO_PTS && ws.week >= PERIOD_FROM && !ws.redo.includes(key)){
+      // v3.5: done before: a review gives 1 point, once per lesson per 2 weeks (+2 the first time today)
+      ws.redo.push(key); isRedo = true; lessonPts = REDO_PTS; earned = awardPoints(REDO_PTS);
     } else earned = awardPoints(0);   // done before: no points, but still a day of work (+2 the first time today)
   } else if(!fast){
     const worth = Math.max(0, 2*correct - rec.q) + (rec.b ? 0 : 10);
@@ -5020,7 +5484,7 @@ function finishLesson(){
     score: (typeof window._quizCorrect==='number') ? window._quizCorrect : '',
     quizTotal: (typeof window._quizTotal==='number') ? window._quizTotal : '',
     trackDone: (!alreadyDone && trackNowComplete) ? 'yes' : '', allDone: (!alreadyDone && allNowComplete) ? 'yes' : '',
-    secs: secs, pts: earned, lp: lessonPts, week: thisWeek(), weekPts: ((userData().weeks||{})[thisWeek()]||{}).pts||0
+    secs: secs, pts: earned, lp: lessonPts, redo: isRedo ? 1 : '', week: thisWeek(), weekPts: ((userData().weeks||{})[thisWeek()]||{}).pts||0
   });
 
   if(resultDiv){
@@ -5038,9 +5502,9 @@ function finishLesson(){
     }
     if(earned>0) h += '<div class="score-banner" style="margin-top:8px;">'+t('ptsEarned').replace('{n}',earned)+'</div>';
     if(fast) h += '<div class="score-banner warn" style="margin-top:8px;">'+t('tooFast').replace('{min}', minLabel())+'</div>';
-    else if(wcapped) h += '<div class="score-banner warn" style="margin-top:8px;">'+t('capWeekMsg').replace('{n}',WEEK_LESSONS)+'</div>';
+    else if(wcapped) h += '<div class="score-banner warn" style="margin-top:8px;">'+t('capWeekMsg').replace('{n}',lessonsCapNow()).replace('{d}', fmtDay(addDaysYmd(periodLast(thisWeek()), 1)))+'</div>';
     else if(capped) h += '<div class="score-banner warn" style="margin-top:8px;">'+t('capMsg').replace('{n}',DAILY_NEW)+'</div>';
-    else if(newPay && wasPaid) h += '<div class="score-banner" style="margin-top:8px;">'+t('repeatNoPts')+'</div>';
+    else if(newPay && wasPaid) h += '<div class="score-banner" style="margin-top:8px;">'+t(isRedo ? 'redoPtsMsg' : 'repeatNoPts')+'</div>';
     else if(left>0) h += '<div class="score-banner warn" style="margin-top:8px;">'+t('improveMsg').replace('{n}',left)+'</div>';
     if(left>0) h += '<div class="row"><button class="btn secondary" type="button" onclick="openLesson('+idx+')">'+t('redoBtn')+'</button></div>';
     resultDiv.innerHTML = h;
