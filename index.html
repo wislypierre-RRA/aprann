@@ -576,7 +576,7 @@
       <p id="who-sub" style="margin:0;"></p>
       <button class="voice-btn" type="button" data-voice="audio/m1.mp3" id="welcome-voice" onclick="toggleVoice(this, 'welcomeBtn')" style="margin-top:12px;"></button>
       <div class="profile-grid" id="profile-grid"></div>
-      <div class="row" style="margin-top:16px;"><button class="btn secondary" type="button" id="find-me-btn" onclick="openRoster()"></button></div>
+      <div class="row" style="margin-top:16px;"><button class="btn secondary" type="button" id="new-profile-btn" onclick="startNewProfile()"></button></div>
       <p class="rules" id="find-me-note" style="margin:8px 0 0;"></p>
     </div>
     <details class="trainer">
@@ -3012,9 +3012,11 @@ const UI = {
   headerSub:{ht:'Yon pwogram aprantisaj pou timoun Running Revolution Ayiti — fonksyone san entènèt', en:'A learning program for Running Revolution Ayiti kids — works offline'},
   changeName:{ht:'Mwen fini 👋', en:"I'm done 👋"},
   whoTitle:{ht:'Ki moun ki la? 👋', en:"Who's here? 👋"},
-  whoSub:{ht:'Peze sou non ou. Si se premye fwa ou, peze "Nouvo".', en:'Tap your name. If it is your first time, tap "New".'},
+  whoSub:{ht:'Peze sou non ou. Ou pa wè non ou? Peze "Mwen deja gen yon pwofil". Se premye fwa ou? Peze "Nouvo" anba a.', en:'Tap your name. Don\'t see it? Tap "I already have a profile". First time? Tap "New" below.'},
   findMeBtn:{ht:'🔎 Mwen deja gen yon pwofil', en:'🔎 I already have a profile'},
-  findMeNote:{ht:'Ou te deja itilize app la men ou pa wè non ou? Peze bouton sa a pou jwenn pwofil ou ak tout pwen ou. (Fòk gen entènèt.)', en:"You used the app before but don't see your name? Tap this button to get your profile and all your points back. (Needs internet.)"},
+  findMeTile:{ht:'Mwen deja gen yon pwofil', en:'I already have a profile'},   // v3.4.1: the big tile on the first page
+  newFirstBtn:{ht:'➕ Nouvo (premye fwa mwen)', en:'➕ New (my first time)'},     // v3.4.1: moved below, so kids don't make a 2nd profile
+  findMeNote:{ht:'Peze "Nouvo" sèlman si ou pa janm itilize app la anvan. Si ou deja gen yon pwofil, menm sou yon lòt telefòn, peze "Mwen deja gen yon pwofil" pito: w ap jwenn tout pwen ou. (Fòk gen entènèt.)', en:"Only tap \"New\" if you have never used the app before. If you already have a profile, even on another phone, tap \"I already have a profile\" instead: you get all your points back. (Needs internet.)"},
   rosterTitle:{ht:'Chèche non ou 🔎', en:'Find your name 🔎'},
   rosterSub:{ht:'Tape premye lèt non ou, epi peze sou non ou. W ap bezwen kòd sekrè ou.', en:'Type the first letters of your name, then tap your name. You will need your secret code.'},
   rosterSearch:{ht:'Tape non ou…', en:'Type your name…'},
@@ -3275,7 +3277,7 @@ function applyStaticText(){
   document.getElementById('welcome-voice').textContent = t('welcomeBtn');
   renderSoundBtn();
   document.getElementById('who-sub').textContent = t('whoSub');
-  document.getElementById('find-me-btn').textContent = t('findMeBtn');
+  document.getElementById('new-profile-btn').textContent = t('newFirstBtn');
   document.getElementById('find-me-note').textContent = t('findMeNote');
   document.getElementById('back-btn-roster').textContent = t('backBtn');
   document.getElementById('back-btn-sim').textContent = t('backBtn');
@@ -3415,7 +3417,7 @@ function saveCurrentUserProgress(){
    Nothing is lost offline: the queue waits until it can send.
 --------------------------------------------------------- */
 const BACKEND_URL = 'https://script.google.com/macros/s/AKfycbw3BJ1LlMHffmgt34SRndJiw3xx-kbeL1cCUGt8vPrGjOM1yzENQgZNPYS_9PUrIq8POw/exec';
-const APP_VERSION = '3.4';
+const APP_VERSION = '3.4.1';
 const QUEUE_KEY = 'aprann-ak-nou-queue-v1';
 const DEVICE_KEY = 'aprann-ak-nou-device-v1';
 function backendOn(){ return /^https:\/\/script\.google\.com\//.test(BACKEND_URL); }
@@ -3550,11 +3552,12 @@ function renderNameScreen(){
     b.onclick = ()=>askPin(key);
     grid.appendChild(b);
   });
-  const nb = document.createElement('button');
-  nb.className = 'profile-btn new';
-  nb.innerHTML = '<span class="av">➕</span><span>'+t('newBtn')+'</span>';
-  nb.onclick = startNewProfile;
-  grid.appendChild(nb);
+  // v3.4.1: the big tile is "I already have a profile"; "New" is the smaller button below the grid
+  const fb = document.createElement('button');
+  fb.className = 'profile-btn new';
+  fb.innerHTML = '<span class="av">🔎</span><span>'+t('findMeTile')+'</span>';
+  fb.onclick = openRoster;
+  grid.appendChild(fb);
 }
 function showProfiles(){ renderNameScreen(); showScreen('screen-name'); }
 
