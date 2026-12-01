@@ -670,6 +670,7 @@
       <p id="write-sub" style="margin:0;"></p>
       <div id="write-status"></div>
       <div id="write-form">
+        <div class="tip" id="write-tip"></div>
         <label class="field-label" for="write-1" id="write-l1"></label><textarea id="write-1" class="text-in" rows="2" maxlength="400" oninput="writeCount()"></textarea>
         <label class="field-label" for="write-2" id="write-l2"></label><textarea id="write-2" class="text-in" rows="2" maxlength="400" oninput="writeCount()"></textarea>
         <label class="field-label" for="write-3" id="write-l3"></label><textarea id="write-3" class="text-in" rows="2" maxlength="400" oninput="writeCount()"></textarea>
@@ -3629,6 +3630,9 @@ const UI = {
   writeSend:{ht:'Voye', en:'Send'},
   writeShort:{ht:'Ou poko gen 60 mo. Ekri yon ti kras plis sou sa ou aprann.', en:'You don\'t have 60 words yet. Write a little more about what you learned.'},
   writeEmptyBox:{ht:'Ekri yon fraz nan chak bwat (omwen 3 mo).', en:'Write a sentence in each box (at least 3 words).'},
+  writeTip:{ht:'💡 Nan chak bwat, ekri YON fraz diferan sou yon bagay ou aprann, ak pwòp mo pa w. Egzanp: «Mwen aprann "Thank you" vle di "Mèsi" an angle.» Pa kopye tèks leson an oswa kesyon quiz yo: app la p ap voye l.', en:'💡 In each box, write ONE different sentence about something you learned, in your own words. Example: “I learned that "Thank you" means "Mèsi" in English.” Don\'t copy the lesson text or the quiz questions: the app won\'t send it.'},
+  writeSame:{ht:'Fraz {a} ak fraz {b} se menm bagay. Ekri yon fraz diferan nan chak bwat.', en:'Sentence {a} and sentence {b} are the same. Write a different sentence in each box.'},
+  writeCopied:{ht:'Fraz {n} sanble kopye nan yon leson oswa yon quiz. Ekri sa ou aprann ak pwòp mo pa w.', en:'Sentence {n} looks copied from a lesson or a quiz. Write what you learned in your own words.'},
   writeSending:{ht:'N ap voye l… ⏳', en:'Sending… ⏳'},
   writeSent:{ht:'✅ Nou resevwa tèks ou! N ap li l anvan nou chwazi gayan yo. Pwen yo ap parèt apre.', en:'✅ We got your writing! We will read it before the winners are picked. The points will show after that.'},
   writeQueued:{ht:'✅ Tèks ou sove sou telefòn nan. L ap pati poukont li lè gen entènèt.', en:'✅ Your writing is saved on the phone. It will go by itself when there is internet.'},
@@ -3767,6 +3771,7 @@ function applyStaticText(){
   document.getElementById('back-btn-write').textContent = t('backBtn');
   document.getElementById('write-title').textContent = t('writeTitle');
   document.getElementById('write-sub').textContent = t('writeSub');
+  document.getElementById('write-tip').textContent = t('writeTip');
   document.getElementById('write-btn').textContent = t('writeBtn');
   for(let i=1;i<=5;i++) document.getElementById('write-l'+i).textContent = t('writeLabel').replace('{n}', i);
   applyWritePrompt();
@@ -3851,7 +3856,7 @@ function saveCurrentUserProgress(){
    Nothing is lost offline: the queue waits until it can send.
 --------------------------------------------------------- */
 const BACKEND_URL = 'https://script.google.com/macros/s/AKfycbw3BJ1LlMHffmgt34SRndJiw3xx-kbeL1cCUGt8vPrGjOM1yzENQgZNPYS_9PUrIq8POw/exec';
-const APP_VERSION = '3.5';
+const APP_VERSION = '3.6';
 const QUEUE_KEY = 'aprann-ak-nou-queue-v1';
 const DEVICE_KEY = 'aprann-ak-nou-device-v1';
 function backendOn(){ return /^https:\/\/script\.google\.com\//.test(BACKEND_URL); }
@@ -4709,6 +4714,45 @@ function applyWritePrompt(){
   }
 }
 let writeBusy = false;
+// v3.6: refuse boxes that repeat each other, and text pasted from a lesson or a quiz
+function normWords(t){ return String(t||'').replace(/<[^>]*>/g,' ').replace(/&[a-z#0-9]+;/gi,' ').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(); }
+let lessonCorpus = null;
+function getLessonCorpus(){
+  if(lessonCorpus) return lessonCorpus;
+  const parts = [];
+  const walk = v => {
+    if(typeof v === 'string'){ parts.push(normWords(v)); return; }
+    if(Array.isArray(v)){ if(v.length && v.every(x=>typeof x==='string')) parts.push(normWords(v.join(' '))); v.forEach(walk); return; }
+    if(v && typeof v === 'object') Object.keys(v).forEach(k=>walk(v[k]));
+  };
+  Object.keys(TRACKS).forEach(tk=>((TRACKS[tk]||{}).lessons||[]).forEach(les=>{
+    walk(les);
+    (les.quiz||[]).forEach(q=>{ parts.push(normWords((q.q||'')+' '+(q.opts||[]).join(' '))); if(q.q_en) parts.push(normWords(q.q_en+' '+(q.opts_en||q.opts||[]).join(' '))); });
+  }));
+  lessonCorpus = ' ' + parts.filter(Boolean).join(' ~ ') + ' ';
+  return lessonCorpus;
+}
+const COPY_RUN = 8;
+function looksCopied(text){
+  const w = normWords(text).split(' ').filter(Boolean);
+  if(w.length < COPY_RUN) return false;
+  let c; try{ c = getLessonCorpus(); }catch(e){ return false; }
+  const hit = new Array(w.length).fill(false);
+  for(let i=0; i+COPY_RUN<=w.length; i++){
+    if(c.indexOf(' '+w.slice(i, i+COPY_RUN).join(' ')+' ') >= 0) for(let j=i; j<i+COPY_RUN; j++) hit[j] = true;
+  }
+  let cov = 0, run = 0, cur = 0;
+  hit.forEach(h=>{ if(h){ cov++; cur++; if(cur>run) run=cur; } else cur = 0; });
+  return run >= 12 || (w.length >= 20 && cov >= w.length*0.5);
+}
+function markWriteBox(i){ const b = writeBoxes()[i]; if(!b) return; b.style.borderColor = 'var(--red)'; b.style.borderWidth = '2px'; b.style.outline = '2px solid var(--red)'; try{ b.focus(); b.scrollIntoView({block:'center'}); }catch(e){} }
+function writeProblem(sents){
+  const ns = sents.map(normWords);
+  for(let i=0;i<5;i++) for(let j=0;j<i;j++) if(ns[i] && ns[i]===ns[j]) return {box:i, msg:t('writeSame').replace('{a}', j+1).replace('{b}', i+1)};
+  const ex = ['ht','en'].map(l=>normWords(String((UI.writeTip||{})[l]||'').replace(/^[^«“]*[«“]|[»”].*$/g,''))).filter(e=>e.split(' ').length>=4);
+  for(let i=0;i<5;i++) if(ex.some(e=>ns[i].indexOf(e)>=0) || looksCopied(sents[i])) return {box:i, msg:t('writeCopied').replace('{n}', i+1)};
+  return null;
+}
 function wordsIn(txt){ return String(txt||'').trim().split(/\s+/).filter(w=>/[A-Za-z0-9\u00C0-\u024F]/.test(w)).length; }
 function writeLocalSent(){ try{ return JSON.parse(localStorage.getItem(WRITE_KEY)||'{}'); }catch(e){ return {}; } }
 function writeState(){
@@ -4732,7 +4776,7 @@ function renderWriteCard(){
 function setWriteMsg(text, cls){ const m = document.getElementById('write-msg'); m.textContent = text||''; m.className = 'pin-msg' + (cls ? ' '+cls : ''); }
 function writeBoxes(){ return [1,2,3,4,5].map(i=>document.getElementById('write-'+i)); }
 function writeCount(){
-  const n = writeBoxes().reduce((a,b)=>a + wordsIn(b.value), 0);
+  const n = writeBoxes().reduce((a,b)=>{ b.style.borderColor=''; b.style.borderWidth=''; b.style.outline=''; return a + wordsIn(b.value); }, 0);
   const el = document.getElementById('write-count'); el.textContent = t('writeCount').replace('{n}', n);
   el.style.color = n >= WRITE_MIN_WORDS ? 'var(--green)' : '';
   if(!writeBusy) setWriteMsg('');
@@ -4761,6 +4805,8 @@ async function sendWriting(){
   const sents = boxes.map(b=>(b.value||'').replace(/\s+/g,' ').trim().slice(0,400));
   if(sents.some(x=>wordsIn(x) < 3)){ setWriteMsg(t('writeEmptyBox'), 'err'); return; }
   if(writeCount() < WRITE_MIN_WORDS){ setWriteMsg(t('writeShort'), 'err'); return; }
+  const prob = writeProblem(sents);
+  if(prob){ setWriteMsg(prob.msg, 'err'); markWriteBox(prob.box); return; }
   writeBusy = true;
   const btn = document.getElementById('write-send'); btn.disabled = true;
   setWriteMsg(t('writeSending'));
